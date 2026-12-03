@@ -5,6 +5,7 @@
     "main": "Keep Hydrated!.js",
     "type": "module",
     "scripts": {
+        "prepare": "husky",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
         "fmt": "oxfmt",
