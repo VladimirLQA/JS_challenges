@@ -14,14 +14,17 @@
 */
 
 {
-  const differenceOfSquares = (n) => {
-    const nums = Array.from({ length: n }, (_, idx) => idx + 1);
-    const squareSum = Math.pow(nums.reduce((a, b) => a + b, 0), 2);
-    const sumSquares = nums.reduce((a, b) => a + Math.pow(b, 2), 0);
-    return squareSum - sumSquares;
-  };
+    const differenceOfSquares = (n) => {
+        const nums = Array.from({ length: n }, (_, idx) => idx + 1);
+        const squareSum = Math.pow(
+            nums.reduce((a, b) => a + b, 0),
+            2,
+        );
+        const sumSquares = nums.reduce((a, b) => a + Math.pow(b, 2), 0);
+        return squareSum - sumSquares;
+    };
 
-  console.log(differenceOfSquares(5)); // 170
-  console.log(differenceOfSquares(10)); // 2640
-  console.log(differenceOfSquares(100)); // 25164150
+    console.log(differenceOfSquares(5)); // 170
+    console.log(differenceOfSquares(10)); // 2640
+    console.log(differenceOfSquares(100)); // 25164150
 }

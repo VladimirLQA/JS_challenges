@@ -11,23 +11,20 @@
 */
 
 {
-  const findMultiples = (integer, limit) =>
-    Array.from(
-      { length: Math.floor(limit / integer) },
-      (_, idx) => (idx + 1) * integer,
-    );
+    const findMultiples = (integer, limit) =>
+        Array.from({ length: Math.floor(limit / integer) }, (_, idx) => (idx + 1) * integer);
 
-  console.log(findMultiples(2, 6)); // [2, 4, 6]
+    console.log(findMultiples(2, 6)); // [2, 4, 6]
 }
 
 {
-  const findMultiples = (integer, limit) => {
-    const multiples = [];
-    for (let i = integer; i <= limit; i += integer) {
-      multiples.push(i);
-    }
-    return multiples;
-  };
+    const findMultiples = (integer, limit) => {
+        const multiples = [];
+        for (let i = integer; i <= limit; i += integer) {
+            multiples.push(i);
+        }
+        return multiples;
+    };
 
-  console.log(findMultiples(2, 6)); // [2, 4, 6]
+    console.log(findMultiples(2, 6)); // [2, 4, 6]
 }

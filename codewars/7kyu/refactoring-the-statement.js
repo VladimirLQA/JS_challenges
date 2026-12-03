@@ -3,8 +3,7 @@
 */
 
 {
-  const refactoryString = (s) =>
-    s.replace(/\d+/g, (d) => String.fromCharCode(+d + 97));
+    const refactoryString = (s) => s.replaceAll(/\d+/g, (d) => String.fromCharCode(+d + 97));
 
-  console.log(refactoryString('str8ng is he17e')); // 'string is here'
+    console.log(refactoryString('str8ng is he17e')); // 'string is here'
 }

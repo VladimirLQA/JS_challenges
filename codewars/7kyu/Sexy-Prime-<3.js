@@ -1,9 +1,9 @@
 const isPrime = (n) => {
-  const sqrt = Math.sqrt(n);
-  for (let i = 2; i <= sqrt; i++) {
-    if (n % i === 0) return false;
-  }
-  return n !== 1;
+    const sqrt = Math.sqrt(n);
+    for (let i = 2; i <= sqrt; i++) {
+        if (n % i === 0) return false;
+    }
+    return n !== 1;
 };
 
 const sexyPrime = (x, y) => isPrime(x) && isPrime(y) && Math.abs(x - y) === 6;

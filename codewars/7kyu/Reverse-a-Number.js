@@ -3,10 +3,10 @@
 */
 
 {
-  const reverseNumber = (n) =>
-    (n > 0 ? 1 : -1) * Math.abs(n).toString().split('').reverse().join('');
+    // eslint-disable-next-line unicorn/no-array-reverse
+    const reverseNumber = (n) => (n > 0 ? 1 : -1) * Math.abs(n).toString().split('').reverse().join('');
 
-  console.log(reverseNumber(123));
-  console.log(reverseNumber(-123));
-  console.log(reverseNumber(0));
+    console.log(reverseNumber(123));
+    console.log(reverseNumber(-123));
+    console.log(reverseNumber(0));
 }

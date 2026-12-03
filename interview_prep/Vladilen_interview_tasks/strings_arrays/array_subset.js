@@ -6,14 +6,14 @@
  */
 
 function arraySubset(source, testArr) {
-  if (source.length < testArr.length) return false;
+    if (source.length < testArr.length) return false;
 
-  for (let i = 0; i < testArr.length; i++) {
-    const index = source.indexOf(testArr[i]);
-    if (index === -1) return false;
-    delete source[index];
-  }
-  return true;
+    for (let i = 0; i < testArr.length; i++) {
+        const index = source.indexOf(testArr[i]);
+        if (index === -1) return false;
+        delete source[index];
+    }
+    return true;
 }
 
 console.log(arraySubset([2, 1, 3], [1, 2, 3])); // -> true

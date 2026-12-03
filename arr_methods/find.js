@@ -1,13 +1,13 @@
 function ownFind(array, callbackFunc) {
-  let result = undefined;
+    let result = undefined;
 
-  for (let i = 0; i < array.length; i++) {
-    if (callbackFunc(array[i], i, array)) {
-      result = array[i];
-      break;
+    for (let i = 0; i < array.length; i++) {
+        if (callbackFunc(array[i], i, array)) {
+            result = array[i];
+            break;
+        }
     }
-  }
-  return result;
+    return result;
 }
 
 const testArray = [1, 2, 3, 4, 5];

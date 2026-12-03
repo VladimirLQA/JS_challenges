@@ -10,9 +10,8 @@
 */
 
 {
-  const uniqueInOrder = (str) =>
-    [...str].filter((val, index) => val !== str[index + 1]);
-  console.log(uniqueInOrder('AAAABBBCCDAABBB'));
-  console.log(uniqueInOrder('ABBCcAD'));
-  console.log(uniqueInOrder([1, 2, 2, 3, 3]));
+    const uniqueInOrder = (str) => [...str].filter((val, index) => val !== str[index + 1]);
+    console.log(uniqueInOrder('AAAABBBCCDAABBB'));
+    console.log(uniqueInOrder('ABBCcAD'));
+    console.log(uniqueInOrder([1, 2, 2, 3, 3]));
 }

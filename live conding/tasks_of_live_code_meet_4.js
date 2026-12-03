@@ -5,9 +5,7 @@
  * */
 
 function freqSep(str, separator) {
-  return [...str.toLowerCase()]
-    .map((el, index, arr) => arr.filter((e) => el === e).length)
-    .join(`${separator} `);
+    return [...str.toLowerCase()].map((el, index, arr) => arr.filter((e) => el === e).length).join(`${separator} `);
 }
 
 console.log(freqSep('Toster', ';'));
@@ -31,26 +29,12 @@ console.log(`================================================`);
  */
 
 function returnWithoutGeese(arr) {
-  const geese = [
-    'Африканка',
-    'Римская хохлатая',
-    'Тулуза',
-    'Пилигрим',
-    'Штайнбахер',
-  ];
-  return arr.filter((el) => !geese.includes(el));
+    const geese = new Set(['Африканка', 'Римская хохлатая', 'Тулуза', 'Пилигрим', 'Штайнбахер']);
+    return arr.filter((el) => !geese.has(el));
 }
 
 console.log(
-  returnWithoutGeese([
-    'Кряква',
-    'Крюк Билл',
-    'Африканка',
-    'Хохлатая',
-    'Пилигрим',
-    'Тулуза',
-    'Синий шведский',
-  ]),
+    returnWithoutGeese(['Кряква', 'Крюк Билл', 'Африканка', 'Хохлатая', 'Пилигрим', 'Тулуза', 'Синий шведский']),
 );
 
 console.log(`================================================`);
@@ -64,18 +48,16 @@ console.log(`================================================`);
  */
 
 function generateConcatedNumber(number, numberOfRepeats) {
-  return +('' + number).repeat(numberOfRepeats);
+    return +('' + number).repeat(numberOfRepeats);
 }
 
 function getConcatedValue(number, pattern) {
-  return pattern
-    ? ''
-    : `${number} + ${generateConcatedNumber(number, 2)} +
+    return pattern
+        ? ''
+        : `${number} + ${generateConcatedNumber(number, 2)} +
     ${generateConcatedNumber(number, 3)} === ${
-  number +
-      generateConcatedNumber(number, 2) +
-      generateConcatedNumber(number, 3)
-}`;
+        number + generateConcatedNumber(number, 2) + generateConcatedNumber(number, 3)
+    }`;
 }
 
 console.log(getConcatedValue(1));

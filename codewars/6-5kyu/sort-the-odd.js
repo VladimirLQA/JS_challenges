@@ -8,12 +8,13 @@
  */
 
 {
-  const sortArray = (array) => {
-    const sortedOddNums = array.filter((num) => num % 2).sort((a, b) => a - b);
-    return array.map((num) => (num % 2 ? sortedOddNums.shift() : num));
-  };
+    const sortArray = (array) => {
+        // eslint-disable-next-line unicorn/no-array-sort
+        const sortedOddNums = array.filter((num) => num % 2).sort((a, b) => a - b);
+        return array.map((num) => (num % 2 ? sortedOddNums.shift() : num));
+    };
 
-  console.log(sortArray([7, 1]));
-  console.log(sortArray([5, 8, 6, 3, 4]));
-  console.log(sortArray([9, 8, 7, 6, 5, 4, 3, 2, 1, 0]));
+    console.log(sortArray([7, 1]));
+    console.log(sortArray([5, 8, 6, 3, 4]));
+    console.log(sortArray([9, 8, 7, 6, 5, 4, 3, 2, 1, 0]));
 }

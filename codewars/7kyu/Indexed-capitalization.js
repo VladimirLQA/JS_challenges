@@ -9,16 +9,15 @@
 */
 
 {
-  const capitalize = (s, arr) =>
-    [...s].map((c, i) => arr.includes(i) ? c.toUpperCase() : c).join('');
+    const capitalize = (s, arr) => [...s].map((c, i) => (arr.includes(i) ? c.toUpperCase() : c)).join('');
 
-  console.log(capitalize('abcdef', [1, 2, 5])); // aBCdeF
-  console.log(capitalize('abcdef', [1, 2, 5, 100])); // aBCdeF
-  console.log(capitalize('indexinglessons', [0])); // Indexinglessons
+    console.log(capitalize('abcdef', [1, 2, 5])); // aBCdeF
+    console.log(capitalize('abcdef', [1, 2, 5, 100])); // aBCdeF
+    console.log(capitalize('indexinglessons', [0])); // Indexinglessons
 }
 
 const delay = (value, callback, ms) => {
-  setTimeout(() => callback(value), ms);
+    setTimeout(() => callback(value), ms);
 };
 
 delay('1111111', console.log, 1999);

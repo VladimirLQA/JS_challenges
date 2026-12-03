@@ -5,3 +5,4 @@ some*
 
 **/.DS_Store
 **/.env
+pnpm-lock.yaml

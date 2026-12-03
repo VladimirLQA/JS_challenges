@@ -13,6 +13,6 @@
 */
 
 {
-  const number = (array) => array.map((v, idx) => `${idx + 1}: ${v}`);
-  console.log(number(['a', 'b', 'c']));
+    const number = (array) => array.map((v, idx) => `${idx + 1}: ${v}`);
+    console.log(number(['a', 'b', 'c']));
 }

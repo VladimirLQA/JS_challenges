@@ -5,19 +5,13 @@
 */
 
 {
-  const charToUpperCaseByIdx = (str, index) =>
-    str !== ''
-      ? index >= 0 &&
-        str.slice(0, index) + str[index].toUpperCase() + str.slice(index + 1)
-      : str;
+    const charToUpperCaseByIdx = (str, index) =>
+        str !== '' ? index >= 0 && str.slice(0, index) + str[index].toUpperCase() + str.slice(index + 1) : str;
 
-  const wave = (str) =>
-    [...str]
-      .map((c, idx, oArr) =>
-        oArr[idx] !== ' '
-          ? charToUpperCaseByIdx(oArr.join(''), idx)
-          : c)
-      .filter((s) => s !== ' ');
+    const wave = (str) =>
+        [...str]
+            .map((c, idx, oArr) => (oArr[idx] !== ' ' ? charToUpperCaseByIdx(oArr.join(''), idx) : c))
+            .filter((s) => s !== ' ');
 
-  console.log(wave('hello'));
+    console.log(wave('hello'));
 }

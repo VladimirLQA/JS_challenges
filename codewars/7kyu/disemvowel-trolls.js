@@ -11,7 +11,7 @@
  */
 
 {
-  const disemvowel = (str) => str.replace(/[aeoiu]/gi, '');
+    const disemvowel = (str) => str.replaceAll(/[aeoiu]/gi, '');
 
-  console.log(disemvowel('This website is for losers LOL!'));
+    console.log(disemvowel('This website is for losers LOL!'));
 }

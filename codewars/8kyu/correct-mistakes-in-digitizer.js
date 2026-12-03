@@ -13,25 +13,23 @@
 */
 
 {
-  const correct = (s) =>
-    s.replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S');
+    const correct = (s) => s.replaceAll('0', 'O').replaceAll('1', 'I').replaceAll('5', 'S');
 
-  console.log(correct('015'));
+    console.log(correct('015'));
 }
 const replacement = {
-  0: 'O',
-  1: 'I',
-  5: 'S',
+    0: 'O',
+    1: 'I',
+    5: 'S',
 };
 
 {
-  const correct = (s) => s.replace(/[051]/g, (r) => replacement[r]);
-  console.log(correct('015'));
+    const correct = (s) => s.replaceAll(/[051]/g, (r) => replacement[r]);
+    console.log(correct('015'));
 }
 
 {
-  const correct = (s) =>
-    [...s].map((char) => replacement[char] || char).join('');
+    const correct = (s) => [...s].map((char) => replacement[char] || char).join('');
 
-  console.log(correct('015'));
+    console.log(correct('015'));
 }

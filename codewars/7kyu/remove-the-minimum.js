@@ -11,25 +11,21 @@ Examples
 */
 
 {
-  const removeSmallest = (ratings) => {
-    const minRate = Math.min(...ratings);
-    const indexMinRate = ratings.indexOf(minRate);
+    const removeSmallest = (ratings) => {
+        const minRate = Math.min(...ratings);
+        const indexMinRate = ratings.indexOf(minRate);
 
-    return [
-      ...ratings.slice(0, indexMinRate),
-      ...ratings.slice(indexMinRate + 1),
-    ];
-  };
+        return [...ratings.slice(0, indexMinRate), ...ratings.slice(indexMinRate + 1)];
+    };
 
-  console.log(removeSmallest([1, 2, 3, 4, 5]));
-  console.log(removeSmallest([5, 3, 2, 1, 4]));
-  console.log(removeSmallest([2, 2, 1, 2, 1]));
+    console.log(removeSmallest([1, 2, 3, 4, 5]));
+    console.log(removeSmallest([5, 3, 2, 1, 4]));
+    console.log(removeSmallest([2, 2, 1, 2, 1]));
 }
 
 {
-  const removeSmallest = (numbers) =>
-    numbers.filter((n, i) => i !== numbers.indexOf(Math.min(...numbers)));
-  console.log(removeSmallest([1, 2, 3, 4, 5]));
-  console.log(removeSmallest([5, 3, 2, 1, 4]));
-  console.log(removeSmallest([2, 2, 1, 2, 1]));
+    const removeSmallest = (numbers) => numbers.filter((n, i) => i !== numbers.indexOf(Math.min(...numbers)));
+    console.log(removeSmallest([1, 2, 3, 4, 5]));
+    console.log(removeSmallest([5, 3, 2, 1, 4]));
+    console.log(removeSmallest([2, 2, 1, 2, 1]));
 }

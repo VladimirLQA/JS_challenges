@@ -5,40 +5,40 @@
  */
 
 {
-  const countSheeps = (sheeps) => sheeps.filter(Boolean).length;
-  console.log(
-    countSheeps([
-      true,
-      true,
-      true,
-      false,
-      true,
-      true,
-      true,
-      true,
-      true,
-      false,
-      true,
-      false,
-      true,
-      false,
-      false,
-      true,
-      true,
-      true,
-      true,
-      true,
-      false,
-      false,
-      true,
-      true,
-    ]),
-  ); // 17
-  console.log(countSheeps([])); // 0
-  console.log(countSheeps([null])); // 0
-  console.log(countSheeps([undefined])); // 0
+    const countSheeps = (sheeps) => sheeps.filter(Boolean).length;
+    console.log(
+        countSheeps([
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+        ]),
+    ); // 17
+    console.log(countSheeps([])); // 0
+    console.log(countSheeps([null])); // 0
+    console.log(countSheeps([undefined])); // 0
 }
 {
-  const countSheeps = (sheeps) =>
-    sheeps.reduce((count, sheep) => count + (sheep === true ? 1 : 0), 0);
+    // eslint-disable-next-line no-unused-vars
+    const countSheeps = (sheeps) => sheeps.reduce((count, sheep) => count + (sheep === true ? 1 : 0), 0);
 }

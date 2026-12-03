@@ -1,4 +1,5 @@
 // null vs undefined
+// eslint-disable-next-line no-unassigned-vars
 let var1;
 console.log(var1);
 console.log(typeof var1);

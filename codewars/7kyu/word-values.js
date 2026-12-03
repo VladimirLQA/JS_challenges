@@ -20,24 +20,30 @@
 */
 
 {
-  const getAlphabet = () =>
-    Array.from({ length: 26 }, (_, i) => String.fromCharCode(i + 97));
+    const getAlphabet = () => Array.from({ length: 26 }, (_, i) => String.fromCharCode(i + 97));
 
-  const alphabet = getAlphabet();
+    const alphabet = getAlphabet();
 
-  const wordValue = (a) =>
-    a.map((w, idx) =>
-      w.toLowerCase().split('').map((c) => alphabet.indexOf(c) + 1)
-        .reduce((a, b) => a += b, 0) * (idx + 1));
+    const wordValue = (a) =>
+        a.map(
+            (w, idx) =>
+                w
+                    .toLowerCase()
+                    .split('')
+                    .map((c) => alphabet.indexOf(c) + 1)
+                    // eslint-disable-next-line no-useless-assignment
+                    .reduce((acc, b) => (acc += b), 0) *
+                (idx + 1),
+        );
 
-  console.log(wordValue(['codewars', 'abc', 'xyz'])); // [88,12,225]
-  console.log(wordValue(['abc abc', 'abc abc', 'abc', 'abc'])); // [12,24,18,24]
+    console.log(wordValue(['codewars', 'abc', 'xyz'])); // [88,12,225]
+    console.log(wordValue(['abc abc', 'abc abc', 'abc', 'abc'])); // [12,24,18,24]
 }
 {
-  const wordValue = (a) =>
-    a.map((val, idx) => (val.match(/\w/g) || [])
-      .reduce((pre, val) => pre + val.charCodeAt() - 96, 0) * ++idx);
+    const wordValue = (a) =>
+        // eslint-disable-next-line no-useless-assignment
+        a.map((val, idx) => (val.match(/\w/g) || []).reduce((pre, ch) => pre + ch.charCodeAt() - 96, 0) * ++idx);
 
-  console.log(wordValue(['codewars', 'abc', 'xyz'])); // [88,12,225]
-  console.log(wordValue(['abc abc', 'abc abc', 'abc', 'abc'])); // [12,24,18,24]
+    console.log(wordValue(['codewars', 'abc', 'xyz'])); // [88,12,225]
+    console.log(wordValue(['abc abc', 'abc abc', 'abc', 'abc'])); // [12,24,18,24]
 }

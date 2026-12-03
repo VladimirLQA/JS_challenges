@@ -1,5 +1,8 @@
-const pipe = <T extends number>(...fns: Function[]) => (input: T) =>
-  fns.reduce((acc, fn) => fn(acc), input);
+const pipe =
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+    <T extends number>(...fns: Function[]) =>
+        (input: T) =>
+            fns.reduce((acc, fn) => fn(acc), input);
 
 const add10 = (x: number) => x + 10;
 const multiply2 = (x: number) => x * 2;

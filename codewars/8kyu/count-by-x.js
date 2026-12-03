@@ -12,8 +12,7 @@
 */
 
 {
-  const countBy = (x, n) =>
-    Array.from({ length: n }, (_, idx) => (idx + 1) * x);
+    const countBy = (x, n) => Array.from({ length: n }, (_, idx) => (idx + 1) * x);
 
-  console.log(countBy(2, 5)); // [2, 4, 6, 8, 10]
+    console.log(countBy(2, 5)); // [2, 4, 6, 8, 10]
 }

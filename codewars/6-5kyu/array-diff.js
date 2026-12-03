@@ -8,29 +8,28 @@
  */
 
 {
-  const arrayDiff = (firstList, secondList) => {
-    if (!firstList.length || !secondList.length) return firstList;
+    const arrayDiff = (firstList, secondList) => {
+        if (!firstList.length || !secondList.length) return firstList;
 
-    const result = [];
+        const result = [];
 
-    for (let i = 0; i < firstList.length; i++) {
-      if (secondList.indexOf(firstList[i]) === -1) result.push(firstList[i]);
-    }
-    return result;
-  };
+        for (let i = 0; i < firstList.length; i++) {
+            if (secondList.indexOf(firstList[i]) === -1) result.push(firstList[i]);
+        }
+        return result;
+    };
 
-  console.log(arrayDiff([1, 2, 2, 2], [2]));
-  console.log(arrayDiff([1, 2, 2, 2, 3], [1, 2]));
-  console.log(arrayDiff([], [2]));
-  console.log(arrayDiff([1, 2, 2, 2], []));
+    console.log(arrayDiff([1, 2, 2, 2], [2]));
+    console.log(arrayDiff([1, 2, 2, 2, 3], [1, 2]));
+    console.log(arrayDiff([], [2]));
+    console.log(arrayDiff([1, 2, 2, 2], []));
 }
 console.log(`<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>`);
 
 {
-  const arrayDiff = (firstList, secondList) =>
-    firstList.filter((item) => !secondList.includes(item));
-  console.log(arrayDiff([1, 2, 2, 2], [2]));
-  console.log(arrayDiff([1, 2, 2, 2, 3], [1, 2]));
-  console.log(arrayDiff([], [2]));
-  console.log(arrayDiff([1, 2, 2, 2], []));
+    const arrayDiff = (firstList, secondList) => firstList.filter((item) => !secondList.includes(item));
+    console.log(arrayDiff([1, 2, 2, 2], [2]));
+    console.log(arrayDiff([1, 2, 2, 2, 3], [1, 2]));
+    console.log(arrayDiff([], [2]));
+    console.log(arrayDiff([1, 2, 2, 2], []));
 }

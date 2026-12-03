@@ -9,21 +9,22 @@
  */
 
 {
-  function formatting(numVal: number): string {
-    return numVal.toString().padStart(2, '0');
-  }
+    // eslint-disable-next-line no-unused-vars
+    function formatting(numVal: number): string {
+        return numVal.toString().padStart(2, '0');
+    }
 
-  function humanReadable(seconds: number): string {
-    const hh = Math.floor(seconds / 3600);
-    const mm = Math.floor(seconds / 60) % 60;
-    const ss = seconds % 60;
-    // return `${formatting(hh)}:${formatting(mm)}:${formatting(ss)}`;
+    function humanReadable(seconds: number): string {
+        const hh = Math.floor(seconds / 3600);
+        const mm = Math.floor(seconds / 60) % 60;
+        const ss = seconds % 60;
+        // return `${formatting(hh)}:${formatting(mm)}:${formatting(ss)}`;
 
-    return [hh, mm, ss].map((num) => String(num).padStart(2, '0')).join(':');
-  }
+        return [hh, mm, ss].map((num) => String(num).padStart(2, '0')).join(':');
+    }
 
-  console.log(humanReadable(0)); // '00:00:00'
-  console.log(humanReadable(5)); // '00:00:05'
-  console.log(humanReadable(86399)); // '23:59:59'
-  console.log(humanReadable(359999)); // '99:59:59'
+    console.log(humanReadable(0)); // '00:00:00'
+    console.log(humanReadable(5)); // '00:00:05'
+    console.log(humanReadable(86_399)); // '23:59:59'
+    console.log(humanReadable(359_999)); // '99:59:59'
 }

@@ -22,28 +22,23 @@
 */
 
 {
-  const spot = (s1, s2) =>
-    s1
-      .split('')
-      .map((char, idx) => (char !== s2[idx] ? idx : null))
-      .filter((idx) => idx !== null);
+    const spot = (s1, s2) =>
+        s1
+            .split('')
+            .map((char, idx) => (char !== s2[idx] ? idx : null))
+            .filter((idx) => idx !== null);
 
-  console.log(spot('abcdefg', 'abcqetg')); // [3, 5]
-  console.log(spot('Hello World!', 'hello world.')); // [0, 6, 11]
-  console.log(spot('FixedGrey', 'FixedGrey')); // []
-  console.log(spot(
-    'This is a really long sentence.', 'That is a_really long sentence,',
-  )); // [2, 3, 9, 30]
+    console.log(spot('abcdefg', 'abcqetg')); // [3, 5]
+    console.log(spot('Hello World!', 'hello world.')); // [0, 6, 11]
+    console.log(spot('FixedGrey', 'FixedGrey')); // []
+    console.log(spot('This is a really long sentence.', 'That is a_really long sentence,')); // [2, 3, 9, 30]
 }
 
 {
-  const spot = (s1, s2) =>
-    [...s1].map((_, i) => i).filter((i) => s1[i] !== s2[i]);
+    const spot = (s1, s2) => [...s1].map((_, i) => i).filter((i) => s1[i] !== s2[i]);
 
-  console.log(spot('abcdefg', 'abcqetg')); // [3, 5]
-  console.log(spot('Hello World!', 'hello world.')); // [0, 6, 11]
-  console.log(spot('FixedGrey', 'FixedGrey')); // []
-  console.log(spot(
-    'This is a really long sentence.', 'That is a_really long sentence,',
-  )); // [2, 3, 9, 30]
+    console.log(spot('abcdefg', 'abcqetg')); // [3, 5]
+    console.log(spot('Hello World!', 'hello world.')); // [0, 6, 11]
+    console.log(spot('FixedGrey', 'FixedGrey')); // []
+    console.log(spot('This is a really long sentence.', 'That is a_really long sentence,')); // [2, 3, 9, 30]
 }

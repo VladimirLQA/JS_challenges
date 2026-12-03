@@ -5,42 +5,42 @@
  */
 
 {
-  function getCount(str) {
-    return str
-      .toLowerCase()
-      .split('')
-      .reduce((count, char) => {
-        if ('aeiou'.includes(char)) count++;
-        return count;
-      }, 0);
-  }
+    function getCount(str) {
+        return str
+            .toLowerCase()
+            .split('')
+            .reduce((count, char) => {
+                if ('aeiou'.includes(char)) count++;
+                return count;
+            }, 0);
+    }
 
-  console.log(getCount('abracadabra')); // 5
+    console.log(getCount('abracadabra')); // 5
 }
 
 {
-  function getCount(str) {
-    return (str.match(/[aeiou]/gi) || []).length;
-  }
+    function getCount(str) {
+        return (str.match(/[aeiou]/gi) || []).length;
+    }
 
-  console.log(getCount('abracadabra')); // 5
+    console.log(getCount('abracadabra')); // 5
 }
 
 {
-  function getCount(str) {
-    return str
-      .toLowerCase()
-      .split('')
-      .filter((c) => 'aeiou'.includes(c)).length;
-  }
+    function getCount(str) {
+        return str
+            .toLowerCase()
+            .split('')
+            .filter((c) => 'aeiou'.includes(c)).length;
+    }
 
-  console.log(getCount('abracadabra')); // 5
+    console.log(getCount('abracadabra')); // 5
 }
 
 {
-  function getCount(str) {
-    return str.replace(/[^aeiou]/gi, '').length;
-  }
+    function getCount(str) {
+        return str.replaceAll(/[^aeiou]/gi, '').length;
+    }
 
-  console.log(getCount('abracadabra')); // 5
+    console.log(getCount('abracadabra')); // 5
 }

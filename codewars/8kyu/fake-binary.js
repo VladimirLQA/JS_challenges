@@ -4,24 +4,24 @@
  */
 
 {
-  const fakeBin = (x) => x.replace(/[0-4]/g, '0').replace(/[5-9]/g, '1');
+    const fakeBin = (x) => x.replaceAll(/[0-4]/g, '0').replaceAll(/[5-9]/g, '1');
 
-  console.log(fakeBin('45385593107843568'));
+    console.log(fakeBin('45385593107843568'));
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>');
 {
-  const fakeBin = (x) => x.replace(/\d/g, (d) => (d < 5 ? 0 : 1));
+    const fakeBin = (x) => x.replaceAll(/\d/g, (d) => (d < 5 ? 0 : 1));
 
-  console.log(fakeBin('45385593107843568'));
+    console.log(fakeBin('45385593107843568'));
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>');
 {
-  const fakeBin = (x) =>
-    x
-      .split('')
-      .map((digit) => (digit < 5 ? 0 : 1))
-      .join('');
+    const fakeBin = (x) =>
+        x
+            .split('')
+            .map((digit) => (digit < 5 ? 0 : 1))
+            .join('');
 
-  console.log(fakeBin('45385593107843568'));
+    console.log(fakeBin('45385593107843568'));
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>');

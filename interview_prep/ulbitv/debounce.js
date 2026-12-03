@@ -1,12 +1,12 @@
 const fetchUrl = (url) => console.log(`Fetching ${url}`);
 
 const debounce = (callback, timeout) => {
-  const ms = timeout || 1000;
-  let timerID;
-  return (...args) => {
-    if (timerID) clearTimeout(timerID);
-    timerID = setTimeout(() => callback(...args), ms);
-  };
+    const ms = timeout || 1000;
+    let timerID;
+    return (...args) => {
+        if (timerID) clearTimeout(timerID);
+        timerID = setTimeout(() => callback(...args), ms);
+    };
 };
 
 const fetching = debounce(fetchUrl, 100);

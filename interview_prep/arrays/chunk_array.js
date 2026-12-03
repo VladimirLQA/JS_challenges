@@ -39,50 +39,50 @@ Explanation: There are no elements to be chunked so an empty array is returned.
 const testArray = [1, 2, 3, 4, 5];
 
 {
-  const chunk = (array, size) => {
-    if (array.length <= size) return [array];
+    const chunk = (array, size) => {
+        if (array.length <= size) return [array];
 
-    const chunkedArray = [];
-    for (let i = 0; i < array.length; i += size) {
-      const chunk = array.slice(i, i + size);
-      chunkedArray.push(chunk);
-    }
-    return chunkedArray;
-  };
+        const chunkedArray = [];
+        for (let i = 0; i < array.length; i += size) {
+            const part = array.slice(i, i + size);
+            chunkedArray.push(part);
+        }
+        return chunkedArray;
+    };
 
-  console.log(chunk(testArray, 1)); // [[1],[2],[3],[4],[5]]
+    console.log(chunk(testArray, 1)); // [[1],[2],[3],[4],[5]]
 }
 
 {
-  const chunk = (arr, size) => {
-    if (arr.length <= size) {
-      return [arr];
-    } else {
-      return [arr.slice(0, size), ...chunk(arr.slice(size), size)];
-    }
-  };
+    const chunk = (arr, size) => {
+        if (arr.length <= size) {
+            return [arr];
+        } else {
+            return [arr.slice(0, size), ...chunk(arr.slice(size), size)];
+        }
+    };
 
-  console.log(chunk(testArray, 1)); // [[1],[2],[3],[4],[5]]
+    console.log(chunk(testArray, 1)); // [[1],[2],[3],[4],[5]]
 }
 
 {
-  const chunk = (arr, size) => {
-    const result = [];
-    if (!arr.length) return [];
-    if (arr.length <= size) {
-      return [arr];
-    }
+    const chunk = (arr, size) => {
+        const result = [];
+        if (!arr.length) return [];
+        if (arr.length <= size) {
+            return [arr];
+        }
 
-    for (let i = 0; i <= arr.length - size; i++) {
-      const chunk = [];
+        for (let i = 0; i <= arr.length - size; i++) {
+            const part = [];
 
-      for (let j = i; j < i + size; j++) {
-        chunk.push(arr[j]);
-      }
-      result.push(chunk);
-    }
-    return result;
-  };
+            for (let j = i; j < i + size; j++) {
+                part.push(arr[j]);
+            }
+            result.push(part);
+        }
+        return result;
+    };
 
-  console.log(chunk(testArray, 1)); // [[1],[2],[3],[4],[5]]
+    console.log(chunk(testArray, 1)); // [[1],[2],[3],[4],[5]]
 }

@@ -15,25 +15,22 @@
 */
 
 {
+    const explode = (x) => {
+        const filtered = x.filter((v) => typeof v === 'number');
+        if (!filtered.length) return `Void!`;
+        return Array.from({
+            length: filtered.reduce((a, b) => typeof b === 'number' && a + b, 0),
+        }).fill(x);
+    };
 
-  const explode = (x) => {
-    const filtered = x.filter((v) => typeof v === 'number');
-    if (!filtered.length) return `Void!`;
-    return Array.from({
-      length: filtered.reduce((a, b) => typeof b === 'number' && a + b, 0),
-    }).fill(x);
-  };
-
-  console.log(explode([9, 3]));
-  console.log(explode(['a', 3]));
+    console.log(explode([9, 3]));
+    console.log(explode(['a', 3]));
 }
 
 {
-  const explode = ([x, y]) =>
-    x + 0 !== x && y + 0 !== y
-      ? 'Void!'
-      : Array((+x || 0) + (+y || 0)).fill([x, y]);
+    // eslint-disable-next-line unicorn/no-array-fill-with-reference-type
+    const explode = ([x, y]) => (x + 0 !== x && y + 0 !== y ? 'Void!' : Array((+x || 0) + (+y || 0)).fill([x, y]));
 
-  console.log(explode([9, 3]));
-  console.log(explode(['a', 3]));
+    console.log(explode([9, 3]));
+    console.log(explode(['a', 3]));
 }

@@ -6,12 +6,13 @@
  */
 
 function isAnagram(array) {
-  const sorted = array.map((str) => str.split``.sort().join``);
+    // eslint-disable-next-line unicorn/no-array-sort
+    const sorted = array.map((str) => str.split``.sort().join``);
 
-  for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i] !== sorted[0]) return false;
-  }
-  return true;
+    for (let i = 1; i < sorted.length; i++) {
+        if (sorted[i] !== sorted[0]) return false;
+    }
+    return true;
 }
 
 console.log(isAnagram(['abcd', 'bdac', 'cabd'])); // true

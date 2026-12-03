@@ -5,15 +5,16 @@
  * Output: Boolean
  * */
 
+// eslint-disable-next-line no-redeclare
 function isUnique(string) {
-  for (let i = 0; i < string.length; i++) {
-    const char = string[i];
+    for (let i = 0; i < string.length; i++) {
+        const char = string[i];
 
-    if (string.lastIndexOf(char) !== i) {
-      return false;
+        if (string.lastIndexOf(char) !== i) {
+            return false;
+        }
     }
-  }
-  return true;
+    return true;
 }
 
 console.log(isUnique('abcdef')); // -> true
@@ -23,18 +24,19 @@ console.log(isUnique('abcadef')); // -> false
 
 // second option ------------------
 
+// eslint-disable-next-line no-redeclare
 function isUnique(string) {
-  const set = new Set();
+    const set = new Set();
 
-  for (let i = 0; i < string.length; i++) {
-    const char = string[i];
+    for (let i = 0; i < string.length; i++) {
+        const char = string[i];
 
-    if (set.has(char)) {
-      return false;
+        if (set.has(char)) {
+            return false;
+        }
+        set.add(char);
     }
-    set.add(char);
-  }
-  return true;
+    return true;
 }
 
 console.log(isUnique('abcdef')); // -> true
@@ -45,7 +47,7 @@ console.log(isUnique('abcadef')); // -> false
 // third option -----------------
 
 function isUnique(string) {
-  return (new Set(string).size = string.length);
+    return (new Set(string).size = string.length);
 }
 
 console.log(isUnique('abcdef')); // -> true

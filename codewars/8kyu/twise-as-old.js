@@ -9,8 +9,7 @@
 */
 
 {
-  const twiceAsOld = (dadYearsOld, sonYearsOld) =>
-    Math.abs(dadYearsOld - 2 * sonYearsOld);
+    const twiceAsOld = (dadYearsOld, sonYearsOld) => Math.abs(dadYearsOld - 2 * sonYearsOld);
 
-  console.log(twiceAsOld(36, 7)); // 22
+    console.log(twiceAsOld(36, 7)); // 22
 }

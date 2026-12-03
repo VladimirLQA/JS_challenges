@@ -12,17 +12,18 @@
   [45, 21, 303, 56]        ==>  [0, 0, 1, 0]
 */
 {
-  const isPalindrome = (n) => n === +[...n.toString()].reverse().join('');
+    // eslint-disable-next-line unicorn/no-array-reverse
+    const isPalindrome = (n) => n === +[...n.toString()].reverse().join('');
 
-  const convertPalindromes = (numbers) =>
-    numbers.map((n) => (isPalindrome(n) ? 1 : 0));
+    const convertPalindromes = (numbers) => numbers.map((n) => (isPalindrome(n) ? 1 : 0));
 
-  console.log(convertPalindromes([653, 808, 5])); // [0, 1, 1]
+    console.log(convertPalindromes([653, 808, 5])); // [0, 1, 1]
 }
 {
-  const isPalindrome = (n) => n === +[...n.toString()].reverse().join('');
+    // eslint-disable-next-line unicorn/no-array-reverse
+    const isPalindrome = (n) => n === +[...n.toString()].reverse().join('');
 
-  const convertPalindromes = (numbers) => numbers.map((n) => +isPalindrome(n));
+    const convertPalindromes = (numbers) => numbers.map((n) => +isPalindrome(n));
 
-  console.log(convertPalindromes([653, 808, 5])); // [0, 1, 1]
+    console.log(convertPalindromes([653, 808, 5])); // [0, 1, 1]
 }

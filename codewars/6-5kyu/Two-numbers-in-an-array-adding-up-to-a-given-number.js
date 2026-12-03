@@ -3,17 +3,17 @@
 */
 
 {
-  const hasPair = (nums, sum) => {
-    const map = {};
-    for (const n of nums) {
-      const diff = sum - n;
-      if (diff in map) return true;
-      map[n] = diff;
-    }
+    const hasPair = (nums, sum) => {
+        const map = {};
+        for (const n of nums) {
+            const diff = sum - n;
+            if (diff in map) return true;
+            map[n] = diff;
+        }
 
-    return false;
-  };
+        return false;
+    };
 
-  console.log(hasPair([1, 3, 7], 10)); // true
-  console.log(hasPair([1, 5, 6, 9, 10, 14, 16, 20, 27, 30], 3)); // false
+    console.log(hasPair([1, 3, 7], 10)); // true
+    console.log(hasPair([1, 5, 6, 9, 10, 14, 16, 20, 27, 30], 3)); // false
 }

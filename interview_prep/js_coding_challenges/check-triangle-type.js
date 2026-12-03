@@ -5,13 +5,10 @@
  triangle: equilateral, isosceles or scalene.
 */
 {
-  const checkTriangleType = (s1, s2, s3) =>
-    s1 === s2 && s2 === s3
-      ? 'equilateral'
-      : s1 === s2 || s1 === s3 || s2 === s3
-        ? 'isosceles' : 'scalene';
+    const checkTriangleType = (s1, s2, s3) =>
+        s1 === s2 && s2 === s3 ? 'equilateral' : s1 === s2 || s1 === s3 || s2 === s3 ? 'isosceles' : 'scalene';
 
-  console.log(checkTriangleType(3, 3, 3));
-  console.log(checkTriangleType(3, 4, 3));
-  console.log(checkTriangleType(5, 8, 6));
+    console.log(checkTriangleType(3, 3, 3));
+    console.log(checkTriangleType(3, 4, 3));
+    console.log(checkTriangleType(5, 8, 6));
 }

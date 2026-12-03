@@ -1,17 +1,17 @@
 const sum = (num) => {
-  let result = num ?? 0;
-  if (num === undefined) return result;
+    let result = num ?? 0;
+    if (num === undefined) return result;
 
-  const calculate = (nextNum) => {
-    if (nextNum !== undefined) {
-      result += nextNum;
-      return calculate;
-    } else {
-      return result;
-    }
-  };
+    const calculate = (nextNum) => {
+        if (nextNum !== undefined) {
+            result += nextNum;
+            return calculate;
+        } else {
+            return result;
+        }
+    };
 
-  return calculate;
+    return calculate;
 };
 
 console.log(sum()); // 0

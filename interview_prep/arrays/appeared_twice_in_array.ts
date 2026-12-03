@@ -18,17 +18,17 @@ const testNums2 = [1];
 type TempHash = Record<string, number>;
 
 {
-  const getElAppearedTwice = (array: number[]) => {
-    const hash: TempHash = array.reduce((acc: TempHash, currEl: number) => {
-      acc[currEl] = (acc[currEl] || 0) + 1;
-      return acc;
-    }, {});
+    const getElAppearedTwice = (array: number[]) => {
+        const hash: TempHash = array.reduce((acc: TempHash, currEl: number) => {
+            acc[currEl] = (acc[currEl] || 0) + 1;
+            return acc;
+        }, {});
 
-    return Object.keys(hash)
-      .filter((key) => hash[key] === 2)
-      .map(Number);
-  };
+        return Object.keys(hash)
+            .filter((key) => hash[key] === 2)
+            .map(Number);
+    };
 
-  console.log(getElAppearedTwice(testNums1));
-  console.log(getElAppearedTwice(testNums2));
+    console.log(getElAppearedTwice(testNums1));
+    console.log(getElAppearedTwice(testNums2));
 }

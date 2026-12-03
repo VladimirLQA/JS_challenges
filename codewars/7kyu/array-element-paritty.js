@@ -14,28 +14,28 @@
 */
 
 {
-  const solve = (arr) => {
-    const negative = arr.map((n) => n * -1);
-    const number = negative.filter((n) => !arr.includes(n)).at(0);
-    return number ? number * -1 : null;
-  };
+    const solve = (arr) => {
+        const negative = arr.map((n) => n * -1);
+        const number = negative.find((n) => !arr.includes(n));
+        return number ? number * -1 : null;
+    };
 
-  console.log(solve([1, -1, 2, -2, 3])); // 3
-  console.log(solve([1, -1, 2, -2, 3, 3])); // 3
-  console.log(solve([-110, 110, -38, -38, -62, 62, -38, -38, -38])); // -38
+    console.log(solve([1, -1, 2, -2, 3])); // 3
+    console.log(solve([1, -1, 2, -2, 3, 3])); // 3
+    console.log(solve([-110, 110, -38, -38, -62, 62, -38, -38, -38])); // -38
 }
 
 {
-  const solve = (arr) => arr.find((el) => !arr.includes(-el));
+    const solve = (arr) => arr.find((el) => !arr.includes(-el));
 
-  console.log(solve([1, -1, 2, -2, 3])); // 3
-  console.log(solve([1, -1, 2, -2, 3, 3])); // 3
-  console.log(solve([-110, 110, -38, -38, -62, 62, -38, -38, -38])); // -38
+    console.log(solve([1, -1, 2, -2, 3])); // 3
+    console.log(solve([1, -1, 2, -2, 3, 3])); // 3
+    console.log(solve([-110, 110, -38, -38, -62, 62, -38, -38, -38])); // -38
 }
 {
-  const solve = (arr) => [...new Set(arr)].reduce((res, n) => res + n);
+    const solve = (arr) => [...new Set(arr)].reduce((res, n) => res + n);
 
-  console.log(solve([1, -1, 2, -2, 3])); // 3
-  console.log(solve([1, -1, 2, -2, 3, 3])); // 3
-  console.log(solve([-110, 110, -38, -38, -62, 62, -38, -38, -38])); // -38
+    console.log(solve([1, -1, 2, -2, 3])); // 3
+    console.log(solve([1, -1, 2, -2, 3, 3])); // 3
+    console.log(solve([-110, 110, -38, -38, -62, 62, -38, -38, -38])); // -38
 }

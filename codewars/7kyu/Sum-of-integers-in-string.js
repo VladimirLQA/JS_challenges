@@ -7,14 +7,15 @@
  * Note: only positive integers will be tested.
  */
 const sumOfIntegersInString = (s) =>
-  s
-    .replace(/[^\d]/g, ' ')
-    .split(' ')
-    .reduce((sum, number) => (sum += +number), 0);
+    s
+        .replaceAll(/[^\d]/g, ' ')
+        .split(' ')
+        // eslint-disable-next-line no-useless-assignment
+        .reduce((sum, number) => (sum += +number), 0);
 
 console.log(sumOfIntegersInString('12.4'));
 
-const sumOfIntegersInString2 = (s) =>
-  s.match(/\d/g).reduce((sum, number) => (sum += +number), 0);
+// eslint-disable-next-line no-unused-vars, no-useless-assignment
+const sumOfIntegersInString2 = (s) => s.match(/\d/g).reduce((sum, number) => (sum += +number), 0);
 
 console.log(sumOfIntegersInString('12.4'));

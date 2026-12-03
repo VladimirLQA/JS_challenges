@@ -3,14 +3,14 @@
 */
 
 function add(x) {
-  return x + 10;
+    return x + 10;
 }
 
 function mul(x) {
-  return x * 30;
+    return x * 30;
 }
 {
-  const chain = (input, fs) => fs.reduce((acc, fn) => fn(acc), input);
+    const chain = (input, fs) => fs.reduce((acc, fn) => fn(acc), input);
 
-  console.log(chain(2, [add, mul]));
+    console.log(chain(2, [add, mul]));
 }

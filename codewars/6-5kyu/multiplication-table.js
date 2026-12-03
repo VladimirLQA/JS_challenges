@@ -7,26 +7,24 @@
  */
 
 {
-  const multiplicationTable = (size) => {
-    const res = [];
-    for (let i = 1; i <= size; i++) {
-      const row = [];
-      for (let j = 1; j <= size; j++) {
-        row.push(i * j);
-      }
-      res.push(row);
-    }
-    return res;
-  };
+    const multiplicationTable = (size) => {
+        const res = [];
+        for (let i = 1; i <= size; i++) {
+            const row = [];
+            for (let j = 1; j <= size; j++) {
+                row.push(i * j);
+            }
+            res.push(row);
+        }
+        return res;
+    };
 
-  console.log(multiplicationTable(3));
+    console.log(multiplicationTable(3));
 }
 
 {
-  const multiplicationTable = (size) =>
-    Array.from({ length: size }, (_, i) =>
-      Array.from({ length: size }, (_, j) =>
-        (i + 1) * (j + 1)));
+    const multiplicationTable = (size) =>
+        Array.from({ length: size }, (_, i) => Array.from({ length: size }, (__, j) => (i + 1) * (j + 1)));
 
-  console.log(multiplicationTable(3));
+    console.log(multiplicationTable(3));
 }

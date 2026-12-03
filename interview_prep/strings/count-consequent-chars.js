@@ -8,18 +8,18 @@ const testStr = 'aaaabbbcca';
 const testStr2 = 'abc';
 
 const countConsequent = (str) => {
-  if (!str || !str.trim()) return [];
+    if (!str || !str.trim()) return [];
 
-  let count = 1;
-  return [...str].reduce((obj, char, i, arr) => {
-    if (char === arr[i + 1]) {
-      count++;
-    } else {
-      obj.push([char, count]);
-      count = 1;
-    }
-    return obj;
-  }, []);
+    let count = 1;
+    return [...str].reduce((obj, char, i, arr) => {
+        if (char === arr[i + 1]) {
+            count++;
+        } else {
+            obj.push([char, count]);
+            count = 1;
+        }
+        return obj;
+    }, []);
 };
 
 console.log(countConsequent(testStr)); // [ [ 'a', 4 ], [ 'b', 3 ], [ 'c', 2 ], [ 'a', 1 ] ]

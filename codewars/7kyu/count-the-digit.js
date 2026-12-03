@@ -9,32 +9,32 @@
 */
 
 {
-  const countMatch = (str, matchValue) =>
-    [...str].reduce((acc, v) => (+v === +matchValue ? acc++ : acc, acc), 0);
+    const countMatch = (str, matchValue) => [...str].reduce((acc, v) => (+v === +matchValue ? acc++ : acc, acc), 0);
 
-  const nbDig = (n, d) =>
-    Array.from({ length: n + 1 }, (_, i = 1) => `${i * i}`)
-      .map((v) => countMatch(v, d))
-      .reduce((count, n) => count + n);
+    const nbDig = (n, d) =>
+        Array.from({ length: n + 1 }, (_, i = 1) => `${i * i}`)
+            .map((v) => countMatch(v, d))
+            .reduce((count, c) => count + c);
 
-  console.log(nbDig(10, 1));
+    console.log(nbDig(10, 1));
 }
 
 {
-  const nbDig = (n, d) =>
-    Array.from(Array(n + 1), (_, i) => i * i)
-      .join('')
-      .match(new RegExp(d, 'g')).length;
+    const nbDig = (n, d) =>
+        Array.from(Array(n + 1), (_, i) => i * i)
+            .join('')
+            .match(new RegExp(d, 'g')).length;
 
-  console.log(nbDig(10, 1));
+    console.log(nbDig(10, 1));
 }
 
 {
-  const nbDig = (n, d) =>
-    [...Array(++n)]
-      .map((_, idx) => idx ** 2)
-      .join(``)
-      .split(d).length - 1;
+    const nbDig = (n, d) =>
+        // eslint-disable-next-line no-useless-assignment
+        [...Array(++n)]
+            .map((_, idx) => idx ** 2)
+            .join(``)
+            .split(d).length - 1;
 
-  console.log(nbDig(10, 1));
+    console.log(nbDig(10, 1));
 }

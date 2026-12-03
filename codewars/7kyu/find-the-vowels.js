@@ -15,23 +15,20 @@
 */
 
 {
-  const vowelIndices = (word) =>
-  	Array.from(word.matchAll(/[aeiouy]/gi), (m) => console.log(m));
+    const vowelIndices = (word) => Array.from(word.matchAll(/[aeiouy]/gi), (m) => console.log(m));
 
-  console.log(vowelIndices('Mmmm'));
-  console.log(vowelIndices('Super'));
-  console.log(vowelIndices('Apple'));
-  console.log(vowelIndices('YoMama'));
+    console.log(vowelIndices('Mmmm'));
+    console.log(vowelIndices('Super'));
+    console.log(vowelIndices('Apple'));
+    console.log(vowelIndices('YoMama'));
 }
 {
-  const vowelIndices = (word) =>
-  	[...word].reduce((acc, char, i) =>
-  		/[aeiouy]/gi.test(char)
-  		? [...acc, ++i]
-  		: acc, []);
+    const vowelIndices = (word) =>
+        // eslint-disable-next-line no-useless-assignment, oxc/no-accumulating-spread
+        [...word].reduce((acc, char, i) => (/[aeiouy]/gi.test(char) ? [...acc, ++i] : acc), []);
 
-  console.log(vowelIndices('Mmmm'));
-  console.log(vowelIndices('Super'));
-  console.log(vowelIndices('Apple'));
-  console.log(vowelIndices('YoMama'));
+    console.log(vowelIndices('Mmmm'));
+    console.log(vowelIndices('Super'));
+    console.log(vowelIndices('Apple'));
+    console.log(vowelIndices('YoMama'));
 }

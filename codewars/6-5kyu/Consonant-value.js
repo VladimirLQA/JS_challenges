@@ -14,27 +14,27 @@
 */
 
 {
-  const charToCode = (char) => char.charCodeAt(0) - 96;
-  const solve = (str) =>
-    Math.max(
-      ...str
-        .toLowerCase()
-        .split(new RegExp(/[aieou]/g))
-        .map((p) => [...p].map(charToCode).reduce((a, b) => a + b, 0)),
-    );
+    const charToCode = (char) => char.charCodeAt(0) - 96;
+    const solve = (str) =>
+        Math.max(
+            ...str
+                .toLowerCase()
+                .split(new RegExp(/[aieou]/g))
+                .map((p) => [...p].map(charToCode).reduce((a, b) => a + b, 0)),
+        );
 
-  console.log(solve('zodiac'));
+    console.log(solve('zodiac'));
 }
 
 {
-  const charToCode = (char) => char.charCodeAt(0) - 96;
-  const solve = (str) =>
-    Math.max(
-      ...str
-        .toLowerCase()
-        .match(/[^aioue]+/g)
-        .map((p) => [...p].reduce((sum, char) => sum + charToCode(char), 0)),
-    );
+    const charToCode = (char) => char.charCodeAt(0) - 96;
+    const solve = (str) =>
+        Math.max(
+            ...str
+                .toLowerCase()
+                .match(/[^aioue]+/g)
+                .map((p) => [...p].reduce((sum, char) => sum + charToCode(char), 0)),
+        );
 
-  console.log(solve('zodiac'));
+    console.log(solve('zodiac'));
 }

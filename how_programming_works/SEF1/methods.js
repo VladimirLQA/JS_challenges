@@ -15,19 +15,19 @@
 // ]
 
 const toExtract = {
-  m1: (x) => [x],
-  m2(x, y) {
-    return [x, y];
-  },
-  m3(x, y, z) {
-    return [x, y, z];
-  },
+    m1: (x) => [x],
+    m2(x, y) {
+        return [x, y];
+    },
+    m3(x, y, z) {
+        return [x, y, z];
+    },
 };
 
 const methods = (iface) =>
-  Object.entries(iface).map((entry) => {
-    const [fName, fArgsQuantity] = entry;
-    return [fName, fArgsQuantity.length];
-  });
+    Object.entries(iface).map((entry) => {
+        const [fName, fArgsQuantity] = entry;
+        return [fName, fArgsQuantity.length];
+    });
 
 console.log(methods(toExtract));

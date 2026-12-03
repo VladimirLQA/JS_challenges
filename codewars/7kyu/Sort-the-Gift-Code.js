@@ -11,10 +11,10 @@
   "zyxwvutsrqponmlkjihgfedcba"  -- => "abcdefghijklmnopqrstuvwxyz"
 */
 {
-  const sortGiftCode = (code = '') =>
-    [...code].sort((charA, charB) => charA.localeCompare(charB)).join('');
+    // eslint-disable-next-line unicorn/no-array-sort
+    const sortGiftCode = (code = '') => [...code].sort((charA, charB) => charA.localeCompare(charB)).join('');
 
-  console.log(sortGiftCode('abcdef'));
-  console.log(sortGiftCode('pqksuvy'));
-  console.log(sortGiftCode('zyxwvutsrqponmlkjihgfedcba'));
+    console.log(sortGiftCode('abcdef'));
+    console.log(sortGiftCode('pqksuvy'));
+    console.log(sortGiftCode('zyxwvutsrqponmlkjihgfedcba'));
 }

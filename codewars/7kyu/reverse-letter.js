@@ -5,15 +5,18 @@
   For str = "ultr53o?n", the output should be "nortlu".
 */
 {
-  const reverseLetter = (str) =>
-    [...str].reverse()
-      .filter((char) => /[a-z]/gi.test(char))
-      .join('');
+    const reverseLetter = (str) =>
+        [...str]
+            // eslint-disable-next-line unicorn/no-array-reverse
+            .reverse()
+            .filter((char) => /[a-z]/gi.test(char))
+            .join('');
 
-  console.log(reverseLetter('ultr53o?n'));
+    console.log(reverseLetter('ultr53o?n'));
 }
 
 {
-  const reverseLetter = (str) => str.match(/[a-z]/gi).reverse().join('');
-  console.log(reverseLetter('ultr53o?n'));
+    // eslint-disable-next-line unicorn/no-array-reverse
+    const reverseLetter = (str) => str.match(/[a-z]/gi).reverse().join('');
+    console.log(reverseLetter('ultr53o?n'));
 }

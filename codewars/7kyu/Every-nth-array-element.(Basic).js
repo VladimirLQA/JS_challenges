@@ -6,37 +6,36 @@
 */
 
 {
-  const every = (arr, interval = 1, start = 0) => {
-    const result = [];
-    for (let i = start; i < arr.length; i += interval) {
-      result.push(arr[i]);
-    }
-    return result;
-  };
+    const every = (arr, interval = 1, start = 0) => {
+        const result = [];
+        for (let i = start; i < arr.length; i += interval) {
+            result.push(arr[i]);
+        }
+        return result;
+    };
 
-  console.log(every([0, 1, 2, 3, 4])); // [0,1,2,3,4]
-  console.log(every([0, 1, 2, 3, 4], 1)); // [0,1,2,3,4]
-  console.log(every([0, 1, 2, 3, 4], 3, 1)); // [1,4]
-  console.log(every([0, 1, 2, 3, 4], 2)); // [0, 2, 4]
+    console.log(every([0, 1, 2, 3, 4])); // [0,1,2,3,4]
+    console.log(every([0, 1, 2, 3, 4], 1)); // [0,1,2,3,4]
+    console.log(every([0, 1, 2, 3, 4], 3, 1)); // [1,4]
+    console.log(every([0, 1, 2, 3, 4], 2)); // [0, 2, 4]
 }
 {
-  const every = (arr, interval = 1, start = 0, res = []) => {
-    if (start >= arr.length) return res;
-    res.push(arr[start]);
-    return every(arr, interval, start + interval, res);
-  };
+    const every = (arr, interval = 1, start = 0, res = []) => {
+        if (start >= arr.length) return res;
+        res.push(arr[start]);
+        return every(arr, interval, start + interval, res);
+    };
 
-  console.log(every([0, 1, 2, 3, 4])); // [0,1,2,3,4]
-  console.log(every([0, 1, 2, 3, 4], 1)); // [0,1,2,3,4]
-  console.log(every([0, 1, 2, 3, 4], 3, 1)); // [1,4]
-  console.log(every([0, 1, 2, 3, 4], 2)); // [0, 2, 4]
+    console.log(every([0, 1, 2, 3, 4])); // [0,1,2,3,4]
+    console.log(every([0, 1, 2, 3, 4], 1)); // [0,1,2,3,4]
+    console.log(every([0, 1, 2, 3, 4], 3, 1)); // [1,4]
+    console.log(every([0, 1, 2, 3, 4], 2)); // [0, 2, 4]
 }
 {
-  const every = (arr, interval = 1, start = 0) =>
-    arr.slice(start).filter((_, idx) => !(idx % interval));
+    const every = (arr, interval = 1, start = 0) => arr.slice(start).filter((_, idx) => !(idx % interval));
 
-  console.log(every([0, 1, 2, 3, 4])); // [0,1,2,3,4]
-  console.log(every([0, 1, 2, 3, 4], 1)); // [0,1,2,3,4]
-  console.log(every([0, 1, 2, 3, 4], 3, 1)); // [1,4]
-  console.log(every([0, 1, 2, 3, 4], 2)); // [0, 2, 4]
+    console.log(every([0, 1, 2, 3, 4])); // [0,1,2,3,4]
+    console.log(every([0, 1, 2, 3, 4], 1)); // [0,1,2,3,4]
+    console.log(every([0, 1, 2, 3, 4], 3, 1)); // [1,4]
+    console.log(every([0, 1, 2, 3, 4], 2)); // [0, 2, 4]
 }

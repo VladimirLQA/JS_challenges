@@ -4,24 +4,24 @@
 */
 
 {
-  const shortcut = (string) => string.replace(/[aeiou]/g, '');
+    const shortcut = (string) => string.replaceAll(/[aeiou]/g, '');
 
-  console.log(shortcut('hello'));
-  console.log(shortcut('how are you today?'));
-  console.log(shortcut('complain'));
-  console.log(shortcut('never'));
+    console.log(shortcut('hello'));
+    console.log(shortcut('how are you today?'));
+    console.log(shortcut('complain'));
+    console.log(shortcut('never'));
 }
 
 {
-  const shortcut = (string) =>
-    string
-      .toLowerCase()
-      .split('')
-      .filter((char) => !'aeiou'.includes(char))
-      .join('');
+    const shortcut = (string) =>
+        string
+            .toLowerCase()
+            .split('')
+            .filter((char) => !'aeiou'.includes(char))
+            .join('');
 
-  console.log(shortcut('hello'));
-  console.log(shortcut('how are you today?'));
-  console.log(shortcut('complain'));
-  console.log(shortcut('never'));
+    console.log(shortcut('hello'));
+    console.log(shortcut('how are you today?'));
+    console.log(shortcut('complain'));
+    console.log(shortcut('never'));
 }

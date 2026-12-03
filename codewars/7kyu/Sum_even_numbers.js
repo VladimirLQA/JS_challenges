@@ -6,29 +6,28 @@
  */
 
 {
-  function sumEvenNumbers(input) {
-    let result = 0;
-    input.map((el) => {
-      if (el % 2 === 0) result += el;
-    });
-    return result;
-  }
+    function sumEvenNumbers(input) {
+        let result = 0;
+        // eslint-disable-next-line array-callback-return
+        input.map((el) => {
+            if (el % 2 === 0) result += el;
+        });
+        return result;
+    }
 
-  console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
+    console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
 }
 
 console.log(`=====================================================`);
 
 {
-  const sumEvenNumbers = (input) =>
-    input.reduce((acc, cur) => (cur % 2 === 0 ? cur + acc : acc), 0);
-  console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
+    const sumEvenNumbers = (input) => input.reduce((acc, cur) => (cur % 2 === 0 ? cur + acc : acc), 0);
+    console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
 }
 
 console.log(`=====================================================`);
 
 {
-  const sumEvenNumbers = (input) =>
-    input.filter((el) => el % 2 === 0).reduce((acc, curr) => acc + curr);
-  console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
+    const sumEvenNumbers = (input) => input.filter((el) => el % 2 === 0).reduce((acc, curr) => acc + curr);
+    console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
 }

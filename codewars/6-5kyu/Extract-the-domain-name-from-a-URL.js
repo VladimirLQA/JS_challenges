@@ -9,27 +9,26 @@
 */
 
 {
-  const domainName = (url) =>
-    url.replace('https://', '')
-      .replace('http://', '')
-      .replace('www.', '')
-      .split('.')[0];
+    const domainName = (url) => url.replace('https://', '').replace('http://', '').replace('www.', '').split('.')[0];
 
-  console.log(domainName('http://github.com/carbonfive/raygun'));
-  console.log(domainName('www.github.com'));
+    console.log(domainName('http://github.com/carbonfive/raygun'));
+    console.log(domainName('www.github.com'));
 }
 
 {
-  const domainName = (url) => url.replace(/.+\/\/|www.|\..+/g, '');
+    const domainName = (url) => url.replaceAll(/.+\/\/|www.|\..+/g, '');
 
-  console.log(domainName('http://github.com/carbonfive/raygun'));
-  console.log(domainName('www.github.com'));
+    console.log(domainName('http://github.com/carbonfive/raygun'));
+    console.log(domainName('www.github.com'));
 }
 
 {
-  const domainName = (url) =>
-    url.replace(/(https?:\/\/)?(www\.)?/g, '').split('.').at(0);
+    const domainName = (url) =>
+        url
+            .replaceAll(/(https?:\/\/)?(www\.)?/g, '')
+            .split('.')
+            .at(0);
 
-  console.log(domainName('http://github.com/carbonfive/raygun'));
-  console.log(domainName('www.github.com'));
+    console.log(domainName('http://github.com/carbonfive/raygun'));
+    console.log(domainName('www.github.com'));
 }

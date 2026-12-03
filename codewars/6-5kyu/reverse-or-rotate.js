@@ -14,76 +14,71 @@
 */
 
 {
-  const rotate = (str) => `${str.slice(1)}${str[0]}`;
-  const chunkString = (str, size) => str.match(new RegExp(`.{1,${size}}`, 'g'))
-    .filter((s) => s.length >= size);
-  // const chunkString = (str, size) => str.split(new RegExp(`(.{${size}})`));
-  const sum = (str) => [...str].reduce((a, b) => a + +b, 0);
-  const reverse = (str) => [...str].reverse().join('');
+    const rotate = (str) => `${str.slice(1)}${str[0]}`;
+    const chunkString = (str, size) => str.match(new RegExp(`.{1,${size}}`, 'g')).filter((s) => s.length >= size);
+    // const chunkString = (str, size) => str.split(new RegExp(`(.{${size}})`));
+    const sum = (str) => [...str].reduce((a, b) => a + +b, 0);
+    // eslint-disable-next-line unicorn/no-array-reverse
+    const reverse = (str) => [...str].reverse().join('');
 
-  const revrot = (str, sz) => {
-    if (sz <= 0 || !str.length || sz > str.length) return '';
+    const revrot = (str, sz) => {
+        if (sz <= 0 || !str.length || sz > str.length) return '';
 
-    const chunks = chunkString(str, sz);
-    return chunks.reduce((acc, ch, idx) =>
-      (sum(ch) % 2 === 0
-        ? acc += reverse(ch)
-        : acc += rotate(ch), acc), '');
-  };
+        const chunks = chunkString(str, sz);
+        return chunks.reduce(
+            (acc, ch, idx) => (sum(ch) % 2 === 0 ? (acc += reverse(ch)) : (acc += rotate(ch)), acc),
+            '',
+        );
+    };
 
-  console.log(revrot('1234', 0)); // ''
-  console.log(revrot('', 0)); // ''
-  console.log(revrot('1234', 5)); // ''
-  console.log(revrot('733049910872815764', 5)); // 330479108928157
+    console.log(revrot('1234', 0)); // ''
+    console.log(revrot('', 0)); // ''
+    console.log(revrot('1234', 5)); // ''
+    console.log(revrot('733049910872815764', 5)); // 330479108928157
 }
 
 {
-  const str2chunks = (s, c) => s.match(new RegExp('.{' + c + '}', 'g')) || [];
-  const isSumOfCubesOfDigitsOdd = (str) =>
-    str.replace(/[02468]/g, '').length % 2;
-  const rotate = (str) => str.slice(1) + str[0];
-  const reverse = (str) => str.split('').reverse().join('');
+    const str2chunks = (s, c) => s.match(new RegExp('.{' + c + '}', 'g')) || [];
+    const isSumOfCubesOfDigitsOdd = (str) => str.replaceAll(/[02468]/g, '').length % 2;
+    const rotate = (str) => str.slice(1) + str[0];
+    // eslint-disable-next-line unicorn/no-array-reverse
+    const reverse = (str) => str.split('').reverse().join('');
 
-  const revrot = (str, sz) =>
-    sz <= 0 || sz > str.length || str === ''
-      ? ''
-      : str2chunks(str, sz)
-        .map((chunk) => isSumOfCubesOfDigitsOdd(chunk)
-          ? rotate(chunk)
-          : reverse(chunk))
-        .join('');
+    const revrot = (str, sz) =>
+        sz <= 0 || sz > str.length || str === ''
+            ? ''
+            : str2chunks(str, sz)
+                  .map((chunk) => (isSumOfCubesOfDigitsOdd(chunk) ? rotate(chunk) : reverse(chunk)))
+                  .join('');
 
-  console.log(revrot('1234', 0)); // ''
-  console.log(revrot('', 0)); // ''
-  console.log(revrot('1234', 5)); // ''
-  console.log(revrot('733049910872815764', 5)); // 330479108928157
+    console.log(revrot('1234', 0)); // ''
+    console.log(revrot('', 0)); // ''
+    console.log(revrot('1234', 5)); // ''
+    console.log(revrot('733049910872815764', 5)); // 330479108928157
 }
 
 {
-  const rotate = ([head, ...tail]) => [...tail, head];
-  const reverseOrRotate = ([...digits]) => {
-    const sumOfCubes = digits.reduce((sum, x) => sum + +x, 0);
-    const isEven = sumOfCubes % 2 === 0;
+    const rotate = ([head, ...tail]) => [...tail, head];
+    const reverseOrRotate = ([...digits]) => {
+        const sumOfCubes = digits.reduce((sum, x) => sum + +x, 0);
+        const isEven = sumOfCubes % 2 === 0;
 
-    const chunk = isEven
-      ? digits.reverse()
-      : rotate(digits);
-    return chunk.join('');
-  };
+        // eslint-disable-next-line unicorn/no-array-reverse
+        const chunk = isEven ? digits.reverse() : rotate(digits);
+        return chunk.join('');
+    };
 
-  const revrot = (string, size) => {
-    if (size <= 0 || !string.length || size > string.length) return '';
+    const revrot = (string, size) => {
+        if (size <= 0 || !string.length || size > string.length) return '';
 
-    const chunkPattern = new RegExp('.'.repeat(size), 'g');  // Example: Given `size` of 4, the RegExp pattern will be /..../g
-    const chunks = string.match(chunkPattern);
+        const chunkPattern = new RegExp('.'.repeat(size), 'g'); // Example: Given `size` of 4, the RegExp pattern will be /..../g
+        const chunks = string.match(chunkPattern);
 
-    return chunks
-      .map(reverseOrRotate)
-      .join('');
-  };
+        return chunks.map(reverseOrRotate).join('');
+    };
 
-  console.log(revrot('1234', 0)); // ''
-  console.log(revrot('', 0)); // ''
-  console.log(revrot('1234', 5)); // ''
-  console.log(revrot('733049910872815764', 5)); // 330479108928157
+    console.log(revrot('1234', 0)); // ''
+    console.log(revrot('', 0)); // ''
+    console.log(revrot('1234', 5)); // ''
+    console.log(revrot('733049910872815764', 5)); // 330479108928157
 }

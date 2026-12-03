@@ -3,18 +3,12 @@
 */
 
 {
-  const isEven = (n) => !(n % 2);
+    const isEven = (n) => !(n % 2);
 
-  const wordToWeirdCase = (word) =>
-    [...word].map((char, idx) => isEven(idx)
-      ? char.toUpperCase()
-      : char.toLowerCase())
-      .join('');
+    const wordToWeirdCase = (word) =>
+        [...word].map((char, idx) => (isEven(idx) ? char.toUpperCase() : char.toLowerCase())).join('');
 
-  const toWeirdCase = (string = '') =>
-    string.split(' ')
-      .map(wordToWeirdCase)
-      .join(' ');
+    const toWeirdCase = (string = '') => string.split(' ').map(wordToWeirdCase).join(' ');
 
-  console.log(toWeirdCase('Weird string case')); // => WeIrD StRiNg CaSe
+    console.log(toWeirdCase('Weird string case')); // => WeIrD StRiNg CaSe
 }

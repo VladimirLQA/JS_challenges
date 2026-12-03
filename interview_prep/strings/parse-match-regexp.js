@@ -9,36 +9,35 @@
 const testString = '1. boo\n2. Foo\nnot\n3. foo: dar\n4. top\npot';
 
 {
-  const parseLines = (text = '') =>
-    text.split('\n').reduce((matches, line) => {
-      const trimmedLine = line.trim();
-      if (!trimmedLine) return matches;
+    const parseLines = (text = '') =>
+        text.split('\n').reduce((matches, line) => {
+            const trimmedLine = line.trim();
+            if (!trimmedLine) return matches;
 
-      const matchedLine = trimmedLine.match(/^\d+\.\s+/);
-      if (!matches.length || matchedLine) {
-        matches.push(line);
-        return matches;
-      }
+            const matchedLine = trimmedLine.match(/^\d+\.\s+/);
+            if (!matches.length || matchedLine) {
+                matches.push(line);
+                return matches;
+            }
 
-      matches[matches.length - 1] += ` ${trimmedLine}`;
-      return matches;
-    }, []);
+            matches[matches.length - 1] += ` ${trimmedLine}`;
+            return matches;
+        }, []);
 
-  console.log(parseLines(testString));
+    console.log(parseLines(testString));
 }
 {
-  const parseLines = (text = '') =>
-    text
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .reduce(
-        (matches, line) =>
-          /^\d+\.\s/.test(line)
-            ? [...matches, line]
-            : (matches[matches.length - 1] += ` ${line}`, matches),
-        [],
-      );
+    const parseLines = (text = '') =>
+        text
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .reduce(
+                (matches, line) =>
+                    // eslint-disable-next-line oxc/no-accumulating-spread
+                    /^\d+\.\s/.test(line) ? [...matches, line] : ((matches[matches.length - 1] += ` ${line}`), matches),
+                [],
+            );
 
-  console.log(parseLines(testString));
+    console.log(parseLines(testString));
 }

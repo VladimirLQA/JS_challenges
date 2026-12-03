@@ -5,14 +5,14 @@
 */
 
 {
-  const findLongestWord = (str) =>
-    str.split(' ').reduce((longestWord, currentWord) =>
-      currentWord.length > longestWord.length
-        ? (longestWord = currentWord)
-        : longestWord,
-    '',
-    );
+    const findLongestWord = (str) =>
+        str.split(' ').reduce(
+            (longestWord, currentWord) =>
+                // eslint-disable-next-line no-useless-assignment
+                currentWord.length > longestWord.length ? (longestWord = currentWord) : longestWord,
+            '',
+        );
 
-  console.log(findLongestWord('Watch technical javascript on youtube'));
-  console.log(findLongestWord('Watch1 Watch2'));
+    console.log(findLongestWord('Watch technical javascript on youtube'));
+    console.log(findLongestWord('Watch1 Watch2'));
 }

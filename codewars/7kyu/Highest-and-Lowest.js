@@ -15,8 +15,8 @@ Notes:
 */
 
 const highAndLow = (str) => {
-  const arrFromStr = str.split(' ');
-  return `${Math.max(...arrFromStr)} ${Math.min(...arrFromStr)}`;
+    const arrFromStr = str.split(' ');
+    return `${Math.max(...arrFromStr)} ${Math.min(...arrFromStr)}`;
 };
 
 console.log(highAndLow('1 2 3 4 5'));

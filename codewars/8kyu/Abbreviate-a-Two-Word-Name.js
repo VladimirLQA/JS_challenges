@@ -8,10 +8,10 @@ Sam Harris => S.H
  */
 
 const abbrevName = (name) =>
-  name
-    .split(' ')
-    .map((p) => p.at(0).toUpperCase())
-    .join('.');
+    name
+        .split(' ')
+        .map((p) => p.at(0).toUpperCase())
+        .join('.');
 
 console.log(abbrevName('Sam Harris'));
 

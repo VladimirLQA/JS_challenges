@@ -8,25 +8,25 @@
 */
 
 {
-  const xor = (a, b) => (a && !b) || (!a && b);
+    const xor = (a, b) => (a && !b) || (!a && b);
 
-  console.log(xor(false, false));
-  console.log(xor(true, false));
-  console.log(xor(true, true));
+    console.log(xor(false, false));
+    console.log(xor(true, false));
+    console.log(xor(true, true));
 }
 
 {
-  const xor = (a, b) => !!(a ^ b);
+    const xor = (a, b) => !!(a ^ b);
 
-  console.log(xor(false, false));
-  console.log(xor(true, false));
-  console.log(xor(true, true));
+    console.log(xor(false, false));
+    console.log(xor(true, false));
+    console.log(xor(true, true));
 }
 
 {
-  const xor = (a, b) => a !== b;
+    const xor = (a, b) => a !== b;
 
-  console.log(xor(false, false));
-  console.log(xor(true, false));
-  console.log(xor(true, true));
+    console.log(xor(false, false));
+    console.log(xor(true, false));
+    console.log(xor(true, true));
 }

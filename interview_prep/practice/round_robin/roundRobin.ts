@@ -1,35 +1,32 @@
-export { };
-
 export interface RRBServer {
-  id: string;
-  address: string;
+    id: string;
+    address: string;
 }
 
 export class RoundRobinBalancer {
-  private readonly servers: ReadonlyArray<RRBServer> = [];
-  private pointer: number = 0;
+    private readonly servers: readonly RRBServer[] = [];
+    private pointer: number = 0;
 
-  constructor(servers: RRBServer[]) {
-    if (servers.length === 0) {
-      throw new Error('Server pool must not be empty!');
+    constructor(servers: RRBServer[]) {
+        if (servers.length === 0) {
+            throw new Error('Server pool must not be empty!');
+        }
+
+        this.servers = [...servers];
     }
 
-    this.servers = [...servers];
-  }
+    next(): RRBServer {
+        const selected = this.servers[this.pointer];
+        this.pointer = (this.pointer + 1) % this.servers.length;
 
-  next(): RRBServer {
-    const selected = this.servers[this.pointer];
-    this.pointer = (this.pointer + 1) % this.servers.length;
+        return selected;
+    }
 
-    return selected;
-  }
+    getPointer() {
+        return this.pointer;
+    }
 
-  getPointer() {
-    return this.pointer;
-  }
-
-  getServersCount() {
-    return this.servers.length;
-  }
+    getServersCount() {
+        return this.servers.length;
+    }
 }
-

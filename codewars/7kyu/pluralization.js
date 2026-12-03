@@ -20,10 +20,10 @@
 */
 
 const pluralization = (noun) => {
-  if (/s$|x$|z$|ch$|sh$/.test(noun)) return noun + 'es';
-  else if (/[aeiou]y$/.test(noun)) return noun + 's';
-  else if (/[^aeiou]y$/.test(noun)) return noun.slice(0, -1) + 'ies';
-  else return noun + 's';
+    if (/s$|x$|z$|ch$|sh$/.test(noun)) return noun + 'es';
+    else if (/[aeiou]y$/.test(noun)) return noun + 's';
+    else if (/[^aeiou]y$/.test(noun)) return noun.slice(0, -1) + 'ies';
+    else return noun + 's';
 };
 
 console.log(pluralization('fly'));

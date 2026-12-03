@@ -8,24 +8,26 @@
 */
 
 {
-  const capitalizeToCase = (s, flag) =>
-    [...s].map((c, i) =>
-      flag === 'U'
-        ? i % 2 === 0 ? c.toUpperCase() : c.toLowerCase()
-        : i % 2 === 0 ? c.toLowerCase() : c.toUpperCase(),
-    ).join('');
+    const capitalizeToCase = (s, flag) =>
+        [...s]
+            .map((c, i) =>
+                flag === 'U'
+                    ? i % 2 === 0
+                        ? c.toUpperCase()
+                        : c.toLowerCase()
+                    : i % 2 === 0
+                      ? c.toLowerCase()
+                      : c.toUpperCase(),
+            )
+            .join('');
 
-  const capitalize = (s) =>
-    [capitalizeToCase(s, 'U'), capitalizeToCase(s, 'L')];
+    const capitalize = (s) => [capitalizeToCase(s, 'U'), capitalizeToCase(s, 'L')];
 
-  console.log(capitalize('abcdef')); // ['AbCdEf', 'aBcDeF']
+    console.log(capitalize('abcdef')); // ['AbCdEf', 'aBcDeF']
 }
 
 {
-  const capitalize = (s) =>
-    [0, 1].map((r) =>
-      [...s].map((c, i) => i % 2 === r ? c.toUpperCase() : c)
-        .join(''));
+    const capitalize = (s) => [0, 1].map((r) => [...s].map((c, i) => (i % 2 === r ? c.toUpperCase() : c)).join(''));
 
-  console.log(capitalize('abcdef')); // ['AbCdEf', 'aBcDeF']
+    console.log(capitalize('abcdef')); // ['AbCdEf', 'aBcDeF']
 }

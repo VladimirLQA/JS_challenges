@@ -13,23 +13,23 @@
 */
 
 {
-  const maxSequence = (arr) => {
-    let maxEnding = 0;
-    let maxFound = 0;
-    for (const n of arr) {
-      maxEnding = Math.max(0, maxEnding + n);
-      maxFound = Math.max(maxFound, maxEnding);
-    }
-    return maxFound;
-  };
+    const maxSequence = (arr) => {
+        let maxEnding = 0;
+        let maxFound = 0;
+        for (const n of arr) {
+            maxEnding = Math.max(0, maxEnding + n);
+            maxFound = Math.max(maxFound, maxEnding);
+        }
+        return maxFound;
+    };
 
-  console.log(maxSequence([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
+    console.log(maxSequence([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
 }
 
 {
-  const maxSequence = (arr, sum = 0) =>
-    // eslint-disable-next-line no-return-assign
-    arr.reduce((max, v) => Math.max(sum = Math.max(sum + v, 0), max), 0);
+    const maxSequence = (arr, sum = 0) =>
+        // eslint-disable-next-line no-return-assign
+        arr.reduce((max, v) => Math.max((sum = Math.max(sum + v, 0)), max), 0);
 
-  console.log(maxSequence([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
+    console.log(maxSequence([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
 }

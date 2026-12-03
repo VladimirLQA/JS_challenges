@@ -1,13 +1,12 @@
 {
     // O(n)
     function padStart(str = '', len = 0, padChar = '') {
-        if (len === 0 ||
-            str.length >= len ||
-            !padChar) return str;
+        if (len === 0 || str.length >= len || !padChar) return str;
 
         // IMPROVE: intermediate array
         const s = [];
-        for (let i = 0; i < len; i++) { // IMPROVE: iteration on `len` instead of `len - str.length`
+        for (let i = 0; i < len; i++) {
+            // IMPROVE: iteration on `len` instead of `len - str.length`
             s.push(padChar);
         }
 
@@ -25,14 +24,10 @@
  */
 {
     function padStart(str = '', len = 0, padChar = '') {
-        if (len === 0 ||
-            str.length >= len ||
-            !padChar) return str;
+        if (len === 0 || str.length >= len || !padChar) return str;
 
         const need = len - str.length;
-        const pad = padChar
-            .repeat(Math.ceil(need / padChar.length))
-            .slice(0, need);
+        const pad = padChar.repeat(Math.ceil(need / padChar.length)).slice(0, need);
 
         return pad + str;
     }

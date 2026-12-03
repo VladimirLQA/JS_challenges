@@ -16,13 +16,13 @@
  */
 
 {
-  const sumOfSums = (n) => {
-    const s = (n) => (n * (n + 1n)) / 2n;
-    const z = (n) => (n * (n + 1n) * (n + 2n)) / 6n;
-    return s(z(n));
-  };
+    const sumOfSums = (n) => {
+        const s = (x) => (x * (x + 1n)) / 2n;
+        const z = (x) => (x * (x + 1n) * (x + 2n)) / 6n;
+        return s(z(n));
+    };
 
-  console.log(sumOfSums(3n)); // 55n
-  console.log(sumOfSums(5n)); // 630n
-  console.log(sumOfSums(100n)); // 14_740_530_850n
+    console.log(sumOfSums(3n)); // 55n
+    console.log(sumOfSums(5n)); // 630n
+    console.log(sumOfSums(100n)); // 14_740_530_850n
 }

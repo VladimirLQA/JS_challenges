@@ -7,37 +7,30 @@
 */
 
 {
-  const mapVowels = {
-    a: 1,
-    e: 2,
-    i: 3,
-    o: 4,
-    u: 5,
-  };
+    const mapVowels = {
+        a: 1,
+        e: 2,
+        i: 3,
+        o: 4,
+        u: 5,
+    };
 
-  const mapNumbers = Object.fromEntries(
-    Object.entries(mapVowels)
-      .map(([key, value]) => [value, key]),
-  );
+    const mapNumbers = Object.fromEntries(Object.entries(mapVowels).map(([key, value]) => [value, key]));
 
-  const encode = (string) =>
-    [...string].map((char) => mapVowels[char] || char).join('');
+    const encode = (string) => [...string].map((char) => mapVowels[char] || char).join('');
 
-  console.log(encode('hello'));
+    console.log(encode('hello'));
 
-  const decode = (string) =>
-    [...string].map((char) => mapNumbers[char] || char).join('');
+    const decode = (string) => [...string].map((char) => mapNumbers[char] || char).join('');
 
-  console.log(decode('h2ll4'));
+    console.log(decode('h2ll4'));
 }
 {
-  const encode = (string) =>
-    string.replace(/[aeiou]/g, (c) => '_aeiou'.indexOf(c));
+    const encode = (string) => string.replaceAll(/[aeiou]/g, (c) => '_aeiou'.indexOf(c));
 
-  console.log(encode('hello'));
+    console.log(encode('hello'));
 
-  const decode = (string) =>
-    string.replace(/[1-5]/g, (c) => '_aeiou'.charAt(c));
+    const decode = (string) => string.replaceAll(/[1-5]/g, (c) => '_aeiou'.charAt(c));
 
-  console.log(decode('h2ll4'));
+    console.log(decode('h2ll4'));
 }

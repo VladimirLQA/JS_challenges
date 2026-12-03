@@ -7,33 +7,33 @@ Example: (Input --> Output)
 */
 
 {
-  const isIsogram = (s) => {
-    if (!s.trim().length) return true;
-    const clearString = new Set();
+    const isIsogram = (s) => {
+        if (!s.trim().length) return true;
+        const clearString = new Set();
 
-    for (const char of s.toLowerCase()) {
-      if (clearString.has(char)) return false;
-      clearString.add(char);
-    }
+        for (const char of s.toLowerCase()) {
+            if (clearString.has(char)) return false;
+            clearString.add(char);
+        }
 
-    return true;
-  };
+        return true;
+    };
 
-  console.log(isIsogram('Dermatoglyphics'));
-  console.log(isIsogram('aba'));
-  console.log(isIsogram('moOse'));
+    console.log(isIsogram('Dermatoglyphics'));
+    console.log(isIsogram('aba'));
+    console.log(isIsogram('moOse'));
 }
 
 {
-  const isIsogram = (s) => !s || new Set(s.toLowerCase()).size === s.length;
-  console.log(isIsogram('Dermatoglyphics'));
-  console.log(isIsogram('aba'));
-  console.log(isIsogram('moOse'));
+    const isIsogram = (s) => !s || new Set(s.toLowerCase()).size === s.length;
+    console.log(isIsogram('Dermatoglyphics'));
+    console.log(isIsogram('aba'));
+    console.log(isIsogram('moOse'));
 }
 
 {
-  const isIsogram = (s) => !/(\w).*\1/i.test(s);
-  console.log(isIsogram('Dermatoglyphics'));
-  console.log(isIsogram('aba'));
-  console.log(isIsogram('moOse'));
+    const isIsogram = (s) => !/(\w).*\1/i.test(s);
+    console.log(isIsogram('Dermatoglyphics'));
+    console.log(isIsogram('aba'));
+    console.log(isIsogram('moOse'));
 }

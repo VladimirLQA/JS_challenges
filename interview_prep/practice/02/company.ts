@@ -1,60 +1,33 @@
 import { Enterprise } from './enterprise.js';
 
 export class Company {
-  constructor(private enterprises: Enterprise[] = []) {}
+    constructor(private enterprises: Enterprise[] = []) {}
 
-  addEnterprise(name: string) {
+    addEnterprise(name: string) {}
 
-  }
+    getEnterprise(idOrName: string | number) {}
 
-  getEnterprise(idOrName: string | number) {
+    editEnterprise(enterpriseID: number, entity: string | Enterprise) {}
 
-  }
+    deleteEnterprise(enterpriseID: number) {}
 
-  editEnterprise(enterpriseID: number, entity: string | Enterprise) {
+    addDepartment(enterpriseID: number, departmentName: string) {}
 
-  }
+    editDepartment(departmentID: number, departmentName: string) {}
 
-  deleteEnterprise(enterpriseID: number) {
+    deleteDepartment(departmentID: number) {}
 
-  }
+    moveDepartmentEmployeesWithinEnterprise() {}
 
-  addDepartment(enterpriseID: number, departmentName: string) {
+    private findEnterpriseByID(id: number) {
+        return this.enterprises.find((enterprise) => enterprise.id === id);
+    }
 
-  }
+    private findEnterpriseByName(id: number) {}
 
-  editDepartment(departmentID: number, departmentName: string) {
+    private generateNewID() {}
 
-  }
+    private isEnterpriseNameExist(name: string) {}
 
-  deleteDepartment(departmentID: number) {
-
-  }
-
-  moveDepartmentEmployeesWithinEnterprise() {
-
-  }
-
-
-
-  private findEnterpriseByID(id: number) {
-    return this.enterprises.find(({ id }) => id === id);
-
-  }
-
-  private findEnterpriseByName(id: number) {
-
-  }
-
-  private generateNewID() {
-
-  }
-
-  private isEnterpriseNameExist(name: string) {
-
-  }
-
-  private isDepartmentNameExistInEnterprise(name: string) {
-
-  }
+    private isDepartmentNameExistInEnterprise(name: string) {}
 }

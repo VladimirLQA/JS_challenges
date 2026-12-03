@@ -12,42 +12,40 @@
 */
 
 {
-  const duplicates = (arr) => {
-    const seen = new Set();
-    const duplicate = new Set();
-    const result = [];
+    const duplicates = (arr) => {
+        const seen = new Set();
+        const duplicate = new Set();
+        const result = [];
 
-    for (const item of arr) {
-      if (seen.has(item) && !duplicate.has(item)) {
-        duplicate.add(item);
-        result.push(item);
-      }
-      seen.add(item);
-    }
+        for (const item of arr) {
+            if (seen.has(item) && !duplicate.has(item)) {
+                duplicate.add(item);
+                result.push(item);
+            }
+            seen.add(item);
+        }
 
-    return result;
-  };
+        return result;
+    };
 
-  console.log(duplicates([1, 2, 4, 4, 3, 3, 1, 5, 3, '5'])); // [4, 3, 1]
-  console.log(duplicates([0, 1, 2, 3, 4, 5])); // []
+    console.log(duplicates([1, 2, 4, 4, 3, 3, 1, 5, 3, '5'])); // [4, 3, 1]
+    console.log(duplicates([0, 1, 2, 3, 4, 5])); // []
 }
 {
-  const duplicates = (arr) => [
-    ...new Set(arr.filter((el, i) => i !== arr.indexOf(el))),
-  ];
+    const duplicates = (arr) => [...new Set(arr.filter((el, i) => i !== arr.indexOf(el)))];
 
-  console.log(duplicates([1, 2, 4, 4, 3, 3, 1, 5, 3, '5'])); // [4, 3, 1]
-  console.log(duplicates([0, 1, 2, 3, 4, 5])); // []
+    console.log(duplicates([1, 2, 4, 4, 3, 3, 1, 5, 3, '5'])); // [4, 3, 1]
+    console.log(duplicates([0, 1, 2, 3, 4, 5])); // []
 }
 {
-  const duplicates = (arr) =>
-    arr.reduce((dup, cur, i, a) => {
-      if (i !== a.indexOf(cur) && dup.indexOf(cur) === -1) {
-        dup.push(cur);
-      }
-      return dup;
-    }, []);
+    const duplicates = (arr) =>
+        arr.reduce((dup, cur, i, a) => {
+            if (i !== a.indexOf(cur) && dup.indexOf(cur) === -1) {
+                dup.push(cur);
+            }
+            return dup;
+        }, []);
 
-  console.log(duplicates([1, 2, 4, 4, 3, 3, 1, 5, 3, '5'])); // [4, 3, 1]
-  console.log(duplicates([0, 1, 2, 3, 4, 5])); // []
+    console.log(duplicates([1, 2, 4, 4, 3, 3, 1, 5, 3, '5'])); // [4, 3, 1]
+    console.log(duplicates([0, 1, 2, 3, 4, 5])); // []
 }

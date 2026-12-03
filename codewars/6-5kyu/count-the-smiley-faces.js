@@ -13,21 +13,20 @@ Rules for a smiling face:
 */
 
 {
-  const countSmileys = (arr) =>
-    arr.filter((v) => v.match(/(:|;)(-|~)?(\)|D)/)).length;
+    const countSmileys = (arr) => arr.filter((v) => v.match(/(:|;)(-|~)?(\)|D)/)).length;
 
-  console.log(countSmileys([':D', ':~)', ';~D', ':)'])); // 4
-  console.log(countSmileys([':)', ':(', ':D', ':O', ':;'])); // 2
-  console.log(countSmileys([';]', ':[', ';*', ':$', ';-D'])); // 1
-  console.log(countSmileys([])); // 0
+    console.log(countSmileys([':D', ':~)', ';~D', ':)'])); // 4
+    console.log(countSmileys([':)', ':(', ':D', ':O', ':;'])); // 2
+    console.log(countSmileys([';]', ':[', ';*', ':$', ';-D'])); // 1
+    console.log(countSmileys([])); // 0
 }
 
 {
-  const SMILING = /[:;]{1}[-~]?[)D]{1}/;
-  const countSmileys = (faces) => faces.filter((face) => SMILING.test(face)).length;
+    const SMILING = /[:;]{1}[-~]?[)D]{1}/;
+    const countSmileys = (faces) => faces.filter((face) => SMILING.test(face)).length;
 
-  console.log(countSmileys([':D', ':~)', ';~D', ':)'])); // 4
-  console.log(countSmileys([':)', ':(', ':D', ':O', ':;'])); // 2
-  console.log(countSmileys([';]', ':[', ';*', ':$', ';-D'])); // 1
-  console.log(countSmileys([])); // 0
+    console.log(countSmileys([':D', ':~)', ';~D', ':)'])); // 4
+    console.log(countSmileys([':)', ':(', ':D', ':O', ':;'])); // 2
+    console.log(countSmileys([';]', ':[', ';*', ':$', ';-D'])); // 1
+    console.log(countSmileys([])); // 0
 }

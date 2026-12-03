@@ -9,25 +9,20 @@
 */
 
 {
-  const solve = (s) =>
-    (s.match(/[A-Z]/g) || []).length > (s.match(/[a-z]/g) || []).length
-      ? s.toUpperCase()
-      : s.toLowerCase();
+    const solve = (s) =>
+        (s.match(/[A-Z]/g) || []).length > (s.match(/[a-z]/g) || []).length ? s.toUpperCase() : s.toLowerCase();
 
-  console.log(solve('CODe')); // "CODE"
-  console.log(solve('COde')); // "code"
-  console.log(solve('Code')); // "code"
-  console.log(solve('code')); // "code"
+    console.log(solve('CODe')); // "CODE"
+    console.log(solve('COde')); // "code"
+    console.log(solve('Code')); // "code"
+    console.log(solve('code')); // "code"
 }
 
 {
-  const solve = (s) =>
-    s.replace(/[A-Z]/g, '').length < s.length / 2
-      ? s.toUpperCase()
-      : s.toLowerCase();
+    const solve = (s) => (s.replaceAll(/[A-Z]/g, '').length < s.length / 2 ? s.toUpperCase() : s.toLowerCase());
 
-  console.log(solve('CODe')); // "CODE"
-  console.log(solve('COde')); // "code"
-  console.log(solve('Code')); // "code"
-  console.log(solve('code')); // "code"
+    console.log(solve('CODe')); // "CODE"
+    console.log(solve('COde')); // "code"
+    console.log(solve('Code')); // "code"
+    console.log(solve('code')); // "code"
 }

@@ -10,43 +10,44 @@
  */
 
 {
-  const order = (str) => {
-    if (!str.length) return str;
-    const splittedStr = str.split(' ');
-    const result = [];
+    const order = (str) => {
+        if (!str.length) return str;
+        const splittedStr = str.split(' ');
+        const result = [];
 
-    splittedStr.forEach((word) => {
-      word.split('').forEach((char) => {
-        if (+char) result[+char - 1] = word;
-      });
-    });
-    return result.join(' ');
-  };
+        splittedStr.forEach((word) => {
+            word.split('').forEach((char) => {
+                if (+char) result[+char - 1] = word;
+            });
+        });
+        return result.join(' ');
+    };
 
-  console.log(order('4of Fo1r pe6ople g3ood th5e the2'));
-  console.log(order(''));
+    console.log(order('4of Fo1r pe6ople g3ood th5e the2'));
+    console.log(order(''));
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>');
 {
-  const order = (str) =>
-    str
-      .split(' ')
-      .sort((a, b) => a.match(/\d/) - b.match(/\d/))
-      .join(' ');
+    const order = (str) =>
+        str
+            .split(' ')
+            // eslint-disable-next-line unicorn/no-array-sort
+            .sort((a, b) => a.match(/\d/) - b.match(/\d/))
+            .join(' ');
 
-  console.log(order('4of Fo1r pe6ople g3ood th5e the2'));
-  console.log(order(''));
+    console.log(order('4of Fo1r pe6ople g3ood th5e the2'));
+    console.log(order(''));
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>');
 {
-  const order = (str) =>
-    str
-      .split(' ')
-      .reduce((acc, currWord) => {
-        acc[currWord.match(/\d/) - 1] = currWord;
-        return acc;
-      }, [])
-      .join(' ');
-  console.log(order('4of Fo1r pe6ople g3ood th5e the2'));
-  console.log(order(''));
+    const order = (str) =>
+        str
+            .split(' ')
+            .reduce((acc, currWord) => {
+                acc[currWord.match(/\d/) - 1] = currWord;
+                return acc;
+            }, [])
+            .join(' ');
+    console.log(order('4of Fo1r pe6ople g3ood th5e the2'));
+    console.log(order(''));
 }

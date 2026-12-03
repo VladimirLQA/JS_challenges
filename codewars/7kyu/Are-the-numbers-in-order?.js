@@ -20,47 +20,48 @@
 */
 
 {
-  const inAscOrder = (arr) => {
-    for (let i = 0; i < arr.length - 1; i++) {
-      if (arr[i] > arr[i + 1]) return false;
-    }
-    return true;
-  };
+    const inAscOrder = (arr) => {
+        for (let i = 0; i < arr.length - 1; i++) {
+            if (arr[i] > arr[i + 1]) return false;
+        }
+        return true;
+    };
 
-  console.log(inAscOrder([1, 2, 4, 7, 19]));
-  console.log(inAscOrder([1, 2, 3, 4, 5]));
-  console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
-  console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
+    console.log(inAscOrder([1, 2, 4, 7, 19]));
+    console.log(inAscOrder([1, 2, 3, 4, 5]));
+    console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
+    console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
 }
 
 {
-  const inAscOrder = (arr) =>
-    arr.join('') === arr.sort((a, b) => a - b).join('');
+    // eslint-disable-next-line unicorn/no-array-sort
+    const inAscOrder = (arr) => arr.join('') === arr.sort((a, b) => a - b).join('');
 
-  console.log(inAscOrder([1, 2, 4, 7, 19]));
-  console.log(inAscOrder([1, 2, 3, 4, 5]));
-  console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
-  console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
+    console.log(inAscOrder([1, 2, 4, 7, 19]));
+    console.log(inAscOrder([1, 2, 3, 4, 5]));
+    console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
+    console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
 }
 
 {
-  const inAscOrder = (arr) => arr.slice(1).every((num, idx) => num > arr[idx]);
+    const inAscOrder = (arr) => arr.slice(1).every((num, idx) => num > arr[idx]);
 
-  console.log(inAscOrder([1, 2, 4, 7, 19]));
-  console.log(inAscOrder([1, 2, 3, 4, 5]));
-  console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
-  console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
+    console.log(inAscOrder([1, 2, 4, 7, 19]));
+    console.log(inAscOrder([1, 2, 3, 4, 5]));
+    console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
+    console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
 }
 
 {
-  const inAscOrder = (a) =>
-    a
-      .slice()
-      .sort((x, y) => x - y)
-      .every((e, i) => e === a[i]);
+    const inAscOrder = (a) =>
+        a
+            .slice()
+            // eslint-disable-next-line unicorn/no-array-sort
+            .sort((x, y) => x - y)
+            .every((e, i) => e === a[i]);
 
-  console.log(inAscOrder([1, 2, 4, 7, 19]));
-  console.log(inAscOrder([1, 2, 3, 4, 5]));
-  console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
-  console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
+    console.log(inAscOrder([1, 2, 4, 7, 19]));
+    console.log(inAscOrder([1, 2, 3, 4, 5]));
+    console.log(inAscOrder([1, 6, 10, 18, 2, 4, 20]));
+    console.log(inAscOrder([9, 8, 7, 6, 5, 4, 3, 2, 1]));
 }

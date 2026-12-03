@@ -8,13 +8,15 @@
 */
 
 {
-  const solve = (a) => {
-    const [even, odd] = a.filter((item) => !isNaN(item))
-      .reduce((acc, n) => (n % 2 ? acc[0]++ : acc[1]++, acc), [0, 0]);
+    const solve = (a) => {
+        const [even, odd] = a
+            // eslint-disable-next-line unicorn/prefer-number-properties
+            .filter((item) => !isNaN(item))
+            .reduce((acc, n) => (n % 2 ? acc[0]++ : acc[1]++, acc), [0, 0]);
 
-    return even - odd;
-  };
+        return even - odd;
+    };
 
-  console.log(solve([0, 1, 2, 3])); // 0
-  console.log(solve([0, 1, 2, 3, 'a', 'b'])); // 0
+    console.log(solve([0, 1, 2, 3])); // 0
+    console.log(solve([0, 1, 2, 3, 'a', 'b'])); // 0
 }

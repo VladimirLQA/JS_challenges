@@ -6,20 +6,19 @@
 */
 
 function rand7() {
-  return Math.floor(Math.random() * 7) + 1;
+    return Math.floor(Math.random() * 7) + 1;
 }
 
 function rand10() {
-  while (true) {
-    const row = rand7();
-    const col = rand7();
-    const idx = (row - 1) * 7 + col; // 1 to 49
+    while (true) {
+        const row = rand7();
+        const col = rand7();
+        const idx = (row - 1) * 7 + col; // 1 to 49
 
-    if (idx <= 40) {
-      return (idx % 10) + 1; // map in range 1-10
+        if (idx <= 40) {
+            return (idx % 10) + 1; // map in range 1-10
+        }
     }
-  }
-
 }
 
 console.log(rand10());

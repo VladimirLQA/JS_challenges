@@ -7,19 +7,19 @@
  */
 
 function quarter(min) {
-  if (typeof min === 'number' && min >= 0 && min <= 59) {
-    if (min >= 0 && min <= 14) {
-      console.log(`First quarter: ${min}`);
-    } else if (min >= 15 && min < 30) {
-      console.log(`Second quarter: ${min}`);
-    } else if (min >= 30 && min < 45) {
-      console.log(`Third quarter: ${min}`);
+    if (typeof min === 'number' && min >= 0 && min <= 59) {
+        if (min >= 0 && min <= 14) {
+            console.log(`First quarter: ${min}`);
+        } else if (min >= 15 && min < 30) {
+            console.log(`Second quarter: ${min}`);
+        } else if (min >= 30 && min < 45) {
+            console.log(`Third quarter: ${min}`);
+        } else {
+            console.log(`Forth quarter: ${min}`);
+        }
     } else {
-      console.log(`Forth quarter: ${min}`);
+        console.log(`${min} - is invalid value`);
     }
-  } else {
-    console.log(`${min} - is invalid value`);
-  }
 }
 quarter(5);
 quarter(16);
@@ -31,16 +31,16 @@ quarter('5df');
 // Second option
 
 function hour(min) {
-  let part = 1;
-  if (min && typeof min === 'number' && min >= 0 && min <= 59) {
-    if (min >= 0 && min <= 14) part = 1;
-    if (min >= 15 && min <= 29) part = 2;
-    if (min >= 30 && min <= 44) part = 3;
-    if (min >= 45 && min <= 59) part = 4;
-    return `Number ${min} is in ${part} quarter`;
-  } else {
-    console.error(`${min} - is invalid value`);
-  }
+    let part = 1;
+    if (min && typeof min === 'number' && min >= 0 && min <= 59) {
+        if (min >= 0 && min <= 14) part = 1;
+        if (min >= 15 && min <= 29) part = 2;
+        if (min >= 30 && min <= 44) part = 3;
+        if (min >= 45 && min <= 59) part = 4;
+        return `Number ${min} is in ${part} quarter`;
+    } else {
+        console.error(`${min} - is invalid value`);
+    }
 }
 
 hour(5);
@@ -59,14 +59,14 @@ console.log(`================================================`);
  */
 
 function pow(a, b) {
-  if (b < 0 || typeof b === 'string') console.error('Invalid value');
-  if (b === 0) return 1;
-  let result = 1;
+    if (b < 0 || typeof b === 'string') console.error('Invalid value');
+    if (b === 0) return 1;
+    let result = 1;
 
-  for (let i = 1; i <= b; i++) {
-    result *= a;
-  }
-  return console.log(result);
+    for (let i = 1; i <= b; i++) {
+        result *= a;
+    }
+    return console.log(result);
 }
 pow(5, 6);
 pow(3, 2);
@@ -83,8 +83,8 @@ console.log(`================================================`);
  * если а = 2 то выводим на экран 9(2+7)
  */
 function sum(a) {
-  if (typeof a === 'string') console.error(`${a} - is a string`);
-  return a === 0 || a === 2 ? a + 7 : a / 10;
+    if (typeof a === 'string') console.error(`${a} - is a string`);
+    return a === 0 || a === 2 ? a + 7 : a / 10;
 }
 
 console.log(sum(5));

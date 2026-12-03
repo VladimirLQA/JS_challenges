@@ -10,16 +10,15 @@ return the number of passengers he can't take.
 */
 
 {
-  const  enough = (cap, on, wait) => Math.max(wait + on - cap, 0);
+    const enough = (cap, on, wait) => Math.max(wait + on - cap, 0);
 
-  console.log(enough(10, 5, 5)); // 0
-  console.log(enough(100, 60, 50)); // 10
+    console.log(enough(10, 5, 5)); // 0
+    console.log(enough(100, 60, 50)); // 10
 }
 
 {
-  const  enough = (cap, on, wait) =>
-    cap >= on + wait ? 0 : Math.abs(cap - (on + wait));
+    const enough = (cap, on, wait) => (cap >= on + wait ? 0 : Math.abs(cap - (on + wait)));
 
-  console.log(enough(10, 5, 5)); // 0
-  console.log(enough(100, 60, 50)); // 10
+    console.log(enough(10, 5, 5)); // 0
+    console.log(enough(100, 60, 50)); // 10
 }

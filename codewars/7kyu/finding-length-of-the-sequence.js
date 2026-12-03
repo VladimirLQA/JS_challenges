@@ -10,27 +10,25 @@
 */
 
 {
-  const lengthOfSequence = (arr, n) => {
-    if (arr.length < 2) return 0;
-    const occurrences = arr.filter((x) => x === n).length;
+    const lengthOfSequence = (arr, n) => {
+        if (arr.length < 2) return 0;
+        const occurrences = arr.filter((x) => x === n).length;
 
-    if (occurrences !== 2) return 0;
+        if (occurrences !== 2) return 0;
 
-    const startIdx = arr.indexOf(n);
-    const endIdx = arr.lastIndexOf(n);
-    if (startIdx === -1 || startIdx === endIdx) return 0;
+        const startIdx = arr.indexOf(n);
+        const endIdx = arr.lastIndexOf(n);
+        if (startIdx === -1 || startIdx === endIdx) return 0;
 
-    return endIdx - startIdx + 1;
-  };
+        return endIdx - startIdx + 1;
+    };
 
-  console.log(lengthOfSequence([0, -3, 7, 4, 0, 3, 7, 9], 7)); // 5
+    console.log(lengthOfSequence([0, -3, 7, 4, 0, 3, 7, 9], 7)); // 5
 }
 
 {
-  const lengthOfSequence = (arr, n) =>
-    arr.filter((val) => val === n).length === 2
-      ? arr.lastIndexOf(n) - arr.indexOf(n) + 1
-      : 0;
+    const lengthOfSequence = (arr, n) =>
+        arr.filter((val) => val === n).length === 2 ? arr.lastIndexOf(n) - arr.indexOf(n) + 1 : 0;
 
-  console.log(lengthOfSequence([0, -3, 7, 4, 0, 3, 7, 9], 7)); // 5
+    console.log(lengthOfSequence([0, -3, 7, 4, 0, 3, 7, 9], 7)); // 5
 }

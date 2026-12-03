@@ -6,9 +6,9 @@
 */
 
 {
-  const countChar = (str, charToCount) =>
-    [...str.toLowerCase()].reduce((count, char) =>
-      char === charToCount.toLowerCase() ? ++count : count, 0);
+    const countChar = (str, charToCount) =>
+        // eslint-disable-next-line no-useless-assignment
+        [...str.toLowerCase()].reduce((count, char) => (char === charToCount.toLowerCase() ? ++count : count), 0);
 
-  console.log(countChar('MissIssippi', 'I')); // 4
+    console.log(countChar('MissIssippi', 'I')); // 4
 }

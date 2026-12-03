@@ -10,35 +10,41 @@
 */
 
 {
-  const squareOfSumOfDigits = (int) =>
-    Math.pow([...int.toString()].reduce((acc, d) => acc + +d, 0), 2);
+    const squareOfSumOfDigits = (int) =>
+        Math.pow(
+            [...int.toString()].reduce((acc, d) => acc + +d, 0),
+            2,
+        );
 
-  const intSumSq = (n, m) => {
-    const result = [];
+    const intSumSq = (n, m) => {
+        const result = [];
 
-    for (let i = 1; i < n; i++) {
-      if (squareOfSumOfDigits(i) === m) result.push(i);
-    }
-    return result.length ? result : `No result`;
-  };
+        for (let i = 1; i < n; i++) {
+            if (squareOfSumOfDigits(i) === m) result.push(i);
+        }
+        return result.length ? result : `No result`;
+    };
 
-  console.log(intSumSq(5, 4));
-  console.log(intSumSq(50, 15));
-  console.log(intSumSq(156, 16));
-  console.log(intSumSq(297, 25));
+    console.log(intSumSq(5, 4));
+    console.log(intSumSq(50, 15));
+    console.log(intSumSq(156, 16));
+    console.log(intSumSq(297, 25));
 }
 
 {
+    const intSumSq = (n, m) => {
+        const result = Array.from({ length: n }, (_, i) => i).filter(
+            (d) =>
+                Math.pow(
+                    [...(d + '')].reduce((a, b) => a + +b, 0),
+                    2,
+                ) === m,
+        );
+        return result.length ? result : `No result`;
+    };
 
-  const intSumSq = (n, m) => {
-    const result = Array.from({ length: n }, (_, i) => i)
-      .filter((d) =>
-        Math.pow([...d + ''].reduce((a, b) => a + +b, 0), 2) === m);
-    return result.length ? result : `No result`;
-  };
-
-  console.log(intSumSq(5, 4));
-  console.log(intSumSq(50, 15));
-  console.log(intSumSq(156, 16));
-  console.log(intSumSq(297, 25));
+    console.log(intSumSq(5, 4));
+    console.log(intSumSq(50, 15));
+    console.log(intSumSq(156, 16));
+    console.log(intSumSq(297, 25));
 }

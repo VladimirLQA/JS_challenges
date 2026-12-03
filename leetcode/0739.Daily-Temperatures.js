@@ -19,39 +19,41 @@ Output: [1,1,0]
 */
 
 const dailyTemperatures = (days) => {
-  const result = new Array(days.length).fill(0);
-  const stack = [];
+    // eslint-disable-next-line unicorn/no-new-array
+    const result = new Array(days.length).fill(0);
+    const stack = [];
 
-  for (let i = days.length - 1; i >= 0; i--) {
-    while (stack.length && days[i] >= stack[stack.length - 1][0]) {
-      stack.pop();
+    for (let i = days.length - 1; i >= 0; i--) {
+        while (stack.length && days[i] >= stack.at(-1)[0]) {
+            stack.pop();
+        }
+
+        if (stack.length && days[i] < stack.at(-1)[0]) {
+            result[i] = stack.at(-1)[1] - i;
+        }
+
+        stack.push([days[i], i]);
     }
-
-    if (stack.length && days[i] < stack[stack.length - 1][0]) {
-      result[i] = stack[stack.length - 1][1] - i;
-    }
-
-    stack.push([days[i], i]);
-  }
-  return result;
+    return result;
 };
 
 console.log(dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73])); // [1,1,4,2,1,1,0,0]
 
 const dailyTemperatures2 = (days) => {
-  const result = new Array(days.length).fill(0);
-  const stack = [];
+    // eslint-disable-next-line unicorn/no-new-array
+    const result = new Array(days.length).fill(0);
+    const stack = [];
 
-  for (let i = 0; i < days.length; i++) {
-    while (stack.length && days[i] > days[stack[stack.length - 1]]) {
-      const top = stack.pop();
-      result[top] = i - top;
+    for (let i = 0; i < days.length; i++) {
+        while (stack.length && days[i] > days[stack.at(-1)]) {
+            const top = stack.pop();
+            result[top] = i - top;
+        }
+        stack.push(i);
+        console.log(`stack ${i} ~ ${stack}`);
     }
-    stack.push(i);
-    console.log(`stack ${i} ~ ${stack}`);
-  }
 
-  return result;
+    return result;
 };
 
 console.log(dailyTemperatures2([73, 74, 75, 71, 69, 72, 76, 73, 77])); // [1,1,4,2,1,1,0,0]

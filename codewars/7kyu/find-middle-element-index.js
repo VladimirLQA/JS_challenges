@@ -8,8 +8,9 @@
  */
 
 {
-  const gimme = (arr) => arr.indexOf([...arr].sort((a, b) => a - b)[1]);
+    // eslint-disable-next-line unicorn/no-array-sort
+    const gimme = (arr) => arr.indexOf([...arr].sort((a, b) => a - b)[1]);
 
-  console.log(gimme([2, 3, 1])); // 0
-  console.log(gimme([5, 10, 14])); // 1
+    console.log(gimme([2, 3, 1])); // 0
+    console.log(gimme([5, 10, 14])); // 1
 }

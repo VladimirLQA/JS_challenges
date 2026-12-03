@@ -11,19 +11,22 @@
  * longest(a, a) -> "abcdefghijklmnopqrstuvwxyz"
  */
 
+// eslint-disable-next-line no-unused-vars
 const alphabet = 'abcdefghijklmnopqrstuvwxyz';
 {
-  const longest = (str1, str2) => [...new Set(str1 + str2)].sort().join('');
+    // eslint-disable-next-line unicorn/no-array-sort
+    const longest = (str1, str2) => [...new Set(str1 + str2)].sort().join('');
 
-  console.log(longest('acccdab', 'lqzywffe'));
+    console.log(longest('acccdab', 'lqzywffe'));
 }
 
 {
-  const longest = (str1, str2) =>
-    [...str1, ...str2]
-      .sort()
-      .filter((item, index, arr) => item !== arr[index - 1])
-      .join('');
+    const longest = (str1, str2) =>
+        [...str1, ...str2]
+            // eslint-disable-next-line unicorn/no-array-sort
+            .sort()
+            .filter((item, index, arr) => item !== arr[index - 1])
+            .join('');
 
-  console.log(longest('acccdab', 'lqzywffe'));
+    console.log(longest('acccdab', 'lqzywffe'));
 }

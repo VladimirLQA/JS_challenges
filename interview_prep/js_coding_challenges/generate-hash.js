@@ -10,40 +10,40 @@
 */
 
 {
-  const capitalize = (str) => str[0].toUpperCase() + str.slice(1);
+    const capitalize = (str) => str[0].toUpperCase() + str.slice(1);
 
-  const generateHash = (str) => {
-    if (!str.trim().length || str.length > 280) return false;
-    const hashedString = str.split(' ').map(capitalize).join('');
-    return `#${hashedString}`;
-  };
+    const generateHash = (str) => {
+        if (!str.trim().length || str.length > 280) return false;
+        const hashedString = str.split(' ').map(capitalize).join('');
+        return `#${hashedString}`;
+    };
 
-  console.log(generateHash('my name some technical'));
-  console.log(generateHash('      '));
+    console.log(generateHash('my name some technical'));
+    console.log(generateHash('      '));
 }
 {
-  const generateHash = (str) => {
-    if (!str.trim().length || str.length > 280) return false;
+    const generateHash = (str) => {
+        if (!str.trim().length || str.length > 280) return false;
 
-    let result = '#';
-    let isCapitalizeNext = true;
+        let result = '#';
+        let isCapitalizeNext = true;
 
-    for (let i = 0; i < str.length; i++) {
-      const char = str[i];
+        for (let i = 0; i < str.length; i++) {
+            const char = str[i];
 
-      if (char === ' ') {
-        isCapitalizeNext = true;
-      } else if (isCapitalizeNext) {
-        result += char.toUpperCase();
-        isCapitalizeNext = false;
-      } else {
-        result += char;
-      }
-    }
+            if (char === ' ') {
+                isCapitalizeNext = true;
+            } else if (isCapitalizeNext) {
+                result += char.toUpperCase();
+                isCapitalizeNext = false;
+            } else {
+                result += char;
+            }
+        }
 
-    return result;
-  };
+        return result;
+    };
 
-  console.log(generateHash('my name some technical'));
-  console.log(generateHash('      '));
+    console.log(generateHash('my name some technical'));
+    console.log(generateHash('      '));
 }

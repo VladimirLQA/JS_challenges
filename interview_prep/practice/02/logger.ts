@@ -1,30 +1,29 @@
 import { stringify } from './utils.js';
 
 class Logger {
-  private ANSI_COLORS = {
-    GREEN: '\x1b[32m%s\x1b[0m',
-    RED: '\x1b[31m%s\x1b[0m',
-    YELLOW: '\x1b[33m%s\x1b[0m',
-    CYAN: '\x1b[36m%s\x1b[0m',
-  };
+    private ANSI_COLORS = {
+        GREEN: '\u001b[32m%s\u001b[0m',
+        RED: '\u001b[31m%s\u001b[0m',
+        YELLOW: '\u001b[33m%s\u001b[0m',
+        CYAN: '\u001b[36m%s\u001b[0m',
+    };
 
-  private log(value: unknown, color: keyof typeof this.ANSI_COLORS) {
-    const dataToLog = stringify(value);
-    console.log(this.ANSI_COLORS[color], dataToLog);
-  }
+    private log(value: unknown, color: keyof typeof this.ANSI_COLORS) {
+        const dataToLog = stringify(value);
+        console.log(this.ANSI_COLORS[color], dataToLog);
+    }
 
-  public info(value: unknown) {
-    this.log(value, 'GREEN');
-  }
+    public info(value: unknown) {
+        this.log(value, 'GREEN');
+    }
 
-  public error(value: unknown) {
-    this.log(value, 'RED');
+    public error(value: unknown) {
+        this.log(value, 'RED');
+    }
 
-  }
-
-  public warning(value: unknown) {
-    this.log(value, 'YELLOW');
-  }
+    public warning(value: unknown) {
+        this.log(value, 'YELLOW');
+    }
 }
 
 export const logger = new Logger();

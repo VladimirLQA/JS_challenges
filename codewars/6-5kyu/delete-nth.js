@@ -7,37 +7,37 @@
  */
 
 {
-  const deleteNth = (arr, n) => {
-    const resultList = [];
-    const cache = {};
+    const deleteNth = (arr, n) => {
+        const resultList = [];
+        const cache = {};
 
-    for (let i = 0; i < arr.length; i++) {
-      const count = cache[arr[i]] = cache[arr[i]] + 1 || 1;
-      if (count <= n) resultList.push(arr[i]);
-    }
-    return resultList;
-  };
+        for (let i = 0; i < arr.length; i++) {
+            const count = (cache[arr[i]] = cache[arr[i]] + 1 || 1);
+            if (count <= n) resultList.push(arr[i]);
+        }
+        return resultList;
+    };
 
-  console.log(deleteNth([20, 37, 20, 21], 1)); // 20, 37, 21
-  console.log(deleteNth([1, 1, 3, 3, 7, 2, 2, 2, 2], 3)); // 1, 1, 3, 3, 7, 2, 2, 2
+    console.log(deleteNth([20, 37, 20, 21], 1)); // 20, 37, 21
+    console.log(deleteNth([1, 1, 3, 3, 7, 2, 2, 2, 2], 3)); // 1, 1, 3, 3, 7, 2, 2, 2
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>');
 {
-  const deleteNth = (arr, n) => {
-    const cache = {};
-    return arr.filter((v) => (cache[v] = (cache[v] || 0) + 1) <= n);
-  };
+    const deleteNth = (arr, n) => {
+        const cache = {};
+        return arr.filter((v) => (cache[v] = (cache[v] || 0) + 1) <= n);
+    };
 
-  console.log(deleteNth([20, 37, 20, 21], 1)); // 20, 37, 21
-  console.log(deleteNth([1, 1, 3, 3, 7, 2, 2, 2, 2], 3)); // 1, 1, 3, 3, 7, 2, 2, 2
+    console.log(deleteNth([20, 37, 20, 21], 1)); // 20, 37, 21
+    console.log(deleteNth([1, 1, 3, 3, 7, 2, 2, 2, 2], 3)); // 1, 1, 3, 3, 7, 2, 2, 2
 }
 console.log('<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>');
 {
-  const deleteNth = (arr, n) => {
-    const cache = {};
-    return arr.filter((v) => (cache[v] = ~~cache[v] + 1) <= n);
-  };
+    const deleteNth = (arr, n) => {
+        const cache = {};
+        return arr.filter((v) => (cache[v] = ~~cache[v] + 1) <= n);
+    };
 
-  console.log(deleteNth([20, 37, 20, 21], 1)); // 20, 37, 21
-  console.log(deleteNth([1, 1, 3, 3, 7, 2, 2, 2, 2], 3)); // 1, 1, 3, 3, 7, 2, 2, 2
+    console.log(deleteNth([20, 37, 20, 21], 1)); // 20, 37, 21
+    console.log(deleteNth([1, 1, 3, 3, 7, 2, 2, 2, 2], 3)); // 1, 1, 3, 3, 7, 2, 2, 2
 }

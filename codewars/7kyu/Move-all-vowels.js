@@ -3,26 +3,25 @@
 */
 
 {
-  const vowelCollection = new Set('aeiou');
+    const vowelCollection = new Set('aeiou');
 
-  const moveVowel = (input) =>
-    [...input]
-      .reduce(
-        ([consonants, vowels], char) => (
-          vowelCollection.has(char) ? (vowels += char) : (consonants += char),
-          [consonants, vowels]
-        ),
-        ['', ''],
-      )
-      .join('');
+    const moveVowel = (input) =>
+        [...input]
+            .reduce(
+                ([consonants, vowels], char) => (
+                    vowelCollection.has(char) ? (vowels += char) : (consonants += char),
+                    [consonants, vowels]
+                ),
+                ['', ''],
+            )
+            .join('');
 
-  console.log(moveVowel('maker'));
-  console.log(moveVowel('programming'));
+    console.log(moveVowel('maker'));
+    console.log(moveVowel('programming'));
 }
 {
-  const moveVowel = (input) =>
-    input.replace(/[aeiou]/g, '') + input.replace(/[^aeiou]/g, '');
+    const moveVowel = (input) => input.replaceAll(/[aeiou]/g, '') + input.replaceAll(/[^aeiou]/g, '');
 
-  console.log(moveVowel('maker'));
-  console.log(moveVowel('programming'));
+    console.log(moveVowel('maker'));
+    console.log(moveVowel('programming'));
 }

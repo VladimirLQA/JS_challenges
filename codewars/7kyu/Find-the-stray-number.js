@@ -13,16 +13,15 @@
 */
 
 {
-  const stray = (numbers) =>
-    numbers.find((num) => numbers.indexOf(num) === numbers.lastIndexOf(num));
+    const stray = (numbers) => numbers.find((num) => numbers.indexOf(num) === numbers.lastIndexOf(num));
 
-  console.log(stray([1, 1, 2]));
-  console.log(stray([17, 17, 3, 17, 17, 17, 17]));
+    console.log(stray([1, 1, 2]));
+    console.log(stray([17, 17, 3, 17, 17, 17, 17]));
 }
 
 {
-  const stray = (numbers) => numbers.reduce((a, b) => a ^ b);
+    const stray = (numbers) => numbers.reduce((a, b) => a ^ b);
 
-  console.log(stray([1, 1, 2]));
-  console.log(stray([17, 17, 3, 17, 17, 17, 17]));
+    console.log(stray([1, 1, 2]));
+    console.log(stray([17, 17, 3, 17, 17, 17, 17]));
 }

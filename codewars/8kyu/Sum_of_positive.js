@@ -5,54 +5,53 @@
  */
 
 {
-  function positiveSum(array) {
-    let result = 0;
-    for (let i = 0; i < array.length; i++) {
-      const char = array[i];
+    function positiveSum(array) {
+        let result = 0;
+        for (let i = 0; i < array.length; i++) {
+            const char = array[i];
 
-      if (char > 0) result += char;
+            if (char > 0) result += char;
+        }
+        return result;
     }
-    return result;
-  }
 
-  console.log(positiveSum([1, 2, 3, 4, 5])); // 15
-  console.log(positiveSum([1, -2, 3, 4, 5])); // 13
-  console.log(positiveSum([])); // 0
-  console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
-  console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
+    console.log(positiveSum([1, 2, 3, 4, 5])); // 15
+    console.log(positiveSum([1, -2, 3, 4, 5])); // 13
+    console.log(positiveSum([])); // 0
+    console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
+    console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
 }
 console.log(`=======================================================`);
 {
-  function positiveSum(arr) {
-    return arr.reduce((a, b) => a + (b > 0 ? b : 0), 0);
-  }
+    function positiveSum(arr) {
+        return arr.reduce((a, b) => a + (b > 0 ? b : 0), 0);
+    }
 
-  console.log(positiveSum([1, 2, 3, 4, 5])); // 15
-  console.log(positiveSum([1, -2, 3, 4, 5])); // 13
-  console.log(positiveSum([])); // 0
-  console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
-  console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
+    console.log(positiveSum([1, 2, 3, 4, 5])); // 15
+    console.log(positiveSum([1, -2, 3, 4, 5])); // 13
+    console.log(positiveSum([])); // 0
+    console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
+    console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
 }
 console.log(`=======================================================`);
 {
-  const positiveSum = (arr) =>
-    arr.reduce((sum, n) => (n > 0 ? sum + n : sum), 0);
+    const positiveSum = (arr) => arr.reduce((sum, n) => (n > 0 ? sum + n : sum), 0);
 
-  console.log(positiveSum([1, 2, 3, 4, 5])); // 15
-  console.log(positiveSum([1, -2, 3, 4, 5])); // 13
-  console.log(positiveSum([])); // 0
-  console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
-  console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
+    console.log(positiveSum([1, 2, 3, 4, 5])); // 15
+    console.log(positiveSum([1, -2, 3, 4, 5])); // 13
+    console.log(positiveSum([])); // 0
+    console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
+    console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
 }
 console.log(`=======================================================`);
 {
-  function positiveSum(arr) {
-    return arr.filter((x) => x > 0).reduce((a, b) => a + b, 0);
-  }
+    function positiveSum(arr) {
+        return arr.filter((x) => x > 0).reduce((a, b) => a + b, 0);
+    }
 
-  console.log(positiveSum([1, 2, 3, 4, 5])); // 15
-  console.log(positiveSum([1, -2, 3, 4, 5])); // 13
-  console.log(positiveSum([])); // 0
-  console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
-  console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
+    console.log(positiveSum([1, 2, 3, 4, 5])); // 15
+    console.log(positiveSum([1, -2, 3, 4, 5])); // 13
+    console.log(positiveSum([])); // 0
+    console.log(positiveSum([-1, -2, -3, -4, -5])); // 0
+    console.log(positiveSum([-1, 2, 3, 4, -5])); // 9
 }

@@ -26,48 +26,48 @@
 */
 
 {
-  const diamond = (n) => {
-    if (n <= 0 || n % 2 === 0) return null;
+    const diamond = (n) => {
+        if (n <= 0 || n % 2 === 0) return null;
 
-    const star = '*';
-    const space = ' ';
-    let res = '';
+        const star = '*';
+        const space = ' ';
+        let res = '';
 
-    // top & middle
-    for (let i = 0; i < Math.ceil(n / 2); i++) {
-      const starsCount = 2 * i + 1;
-      const spacesCount = (n - starsCount) / 2;
-      res += space.repeat(spacesCount) + star.repeat(starsCount) + '\n';
-    }
+        // top & middle
+        for (let i = 0; i < Math.ceil(n / 2); i++) {
+            const starsCount = 2 * i + 1;
+            const spacesCount = (n - starsCount) / 2;
+            res += space.repeat(spacesCount) + star.repeat(starsCount) + '\n';
+        }
 
-    // bottom
-    for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
-      const starsCount = 2 * i + 1;
-      const spacesCount = (n - starsCount) / 2;
-      res += space.repeat(spacesCount) + star.repeat(starsCount) + '\n';
-    }
+        // bottom
+        for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+            const starsCount = 2 * i + 1;
+            const spacesCount = (n - starsCount) / 2;
+            res += space.repeat(spacesCount) + star.repeat(starsCount) + '\n';
+        }
 
-    return res;
-  };
+        return res;
+    };
 
-  console.log(diamond(3));
+    console.log(diamond(3));
 }
 
 {
-  const diamond = (n) => {
-    if (n <= 0 || n % 2 === 0) return null;
+    const diamond = (n) => {
+        if (n <= 0 || n % 2 === 0) return null;
 
-    let diamondStr = '';
-    const middle = Math.floor(n / 2);
+        let diamondStr = '';
+        const middle = Math.floor(n / 2);
 
-    for (let i = 0; i < n; i++) {
-      const asterisks = i <= middle ? i * 2 + 1 : (n - i - 1) * 2 + 1;
-      const spaces = (n - asterisks) / 2;
+        for (let i = 0; i < n; i++) {
+            const asterisks = i <= middle ? i * 2 + 1 : (n - i - 1) * 2 + 1;
+            const spaces = (n - asterisks) / 2;
 
-      diamondStr += ' '.repeat(spaces) + '*'.repeat(asterisks) + '\n';
-    }
+            diamondStr += ' '.repeat(spaces) + '*'.repeat(asterisks) + '\n';
+        }
 
-    return diamondStr;
-  };
-  console.log(diamond(3));
+        return diamondStr;
+    };
+    console.log(diamond(3));
 }

@@ -12,12 +12,13 @@ Modify this example: remove all keys from initial collection literal and add all
 */
 
 const countTypesInArray = (array) => {
-  const result = {};
-  for (const item of array) {
-    const type = typeof item;
-    result[type] ? result[type] += 1 : result[type] = 1;
-  }
-  return result;
+    const result = {};
+    for (const item of array) {
+        const type = typeof item;
+        // eslint-disable-next-line no-unused-expressions
+        result[type] ? (result[type] += 1) : (result[type] = 1);
+    }
+    return result;
 };
 
 console.log(countTypesInArray([true, true, false]));

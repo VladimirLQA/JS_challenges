@@ -1,30 +1,28 @@
 {
-  "name": "js_challenges",
-  "version": "1.0.0",
-  "description": "",
-  "main": "Keep Hydrated!.js",
-  "type": "module",
-  "scripts": {
-    "lint": "eslint . && prettier --check \"**/*.js\" \"**/*.json\" \"**/*.md\" \".*rc\" \"**/*.ts\"",
-    "fmt": "eslint . --fix",
-    "test:node": "ts-node"
-  },
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^20.4.5",
-    "@typescript-eslint/eslint-plugin": "^6.7.3",
-    "eslint": "^8.50.0",
-    "eslint-config-metarhia": "^8.2.1",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-import": "^2.28.1",
-    "eslint-plugin-prettier": "^5.0.0",
-    "husky": "^9.0.11",
-    "prettier": "^3.0.3",
-    "ts-node": "^10.9.2",
-    "typescript": "^6.0.3"
-  },
-  "dependencies": {
-    "dotenv": "^17.2.3"
-  }
+    "name": "js_challenges",
+    "version": "1.0.0",
+    "description": "",
+    "main": "Keep Hydrated!.js",
+    "type": "module",
+    "scripts": {
+        "lint": "oxlint",
+        "lint:fix": "oxlint --fix",
+        "fmt": "oxfmt",
+        "fmt:check": "oxfmt --check",
+        "test:node": "ts-node"
+    },
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@types/node": "^20.4.5",
+        "husky": "^9.0.11",
+        "oxfmt": "^0.79.0",
+        "oxlint": "^1.94.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^6.0.3"
+    },
+    "dependencies": {
+        "dotenv": "^17.2.3"
+    },
+    "packageManager": "pnpm@12.18.0"
 }

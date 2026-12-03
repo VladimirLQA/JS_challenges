@@ -4,10 +4,9 @@
  raised to the number of digits of each numbers, so, for example:
 */
 {
-  const multiply = (number) =>
-    number * Math.pow(5, `${Math.abs(number)}`.length);
+    const multiply = (number) => number * Math.pow(5, `${Math.abs(number)}`.length);
 
-  console.log(multiply(3)); // 15
-  console.log(multiply(-2)); // -10
-  console.log(multiply(200)); // 25000
+    console.log(multiply(3)); // 15
+    console.log(multiply(-2)); // -10
+    console.log(multiply(200)); // 25000
 }

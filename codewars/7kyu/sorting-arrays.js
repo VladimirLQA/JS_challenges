@@ -8,28 +8,27 @@ on the the index of the word in a1 that begins with the same letter.
    returns ['geko', 'octopus', 'iguana', 'eagle', 'rattlesnake']
 */
 {
-  const sortArray = (a1 = [], a2 = []) =>
-    a2.reduce((result, w) => {
-      const idx = a1.findIndex((word) => word[0] === w[0]);
-      result[idx] = w;
-      return result;
-    }, []);
+    const sortArray = (a1 = [], a2 = []) =>
+        a2.reduce((result, w) => {
+            const idx = a1.findIndex((word) => word[0] === w[0]);
+            result[idx] = w;
+            return result;
+        }, []);
 
-  console.log(
-    sortArray(
-      ['giraffe', 'orangutan', 'impala', 'elephant', 'rhino'],
-      ['rattlesnake', 'eagle', 'geko', 'iguana', 'octopus'],
-    ),
-  );
+    console.log(
+        sortArray(
+            ['giraffe', 'orangutan', 'impala', 'elephant', 'rhino'],
+            ['rattlesnake', 'eagle', 'geko', 'iguana', 'octopus'],
+        ),
+    );
 }
 {
-  const sortArray = (a1 = [], a2 = []) =>
-    a1.map((w) => a2.find((word) => word[0] === w[0]));
+    const sortArray = (a1 = [], a2 = []) => a1.map((w) => a2.find((word) => word[0] === w[0]));
 
-  console.log(
-    sortArray(
-      ['giraffe', 'orangutan', 'impala', 'elephant', 'rhino'],
-      ['rattlesnake', 'eagle', 'geko', 'iguana', 'octopus'],
-    ),
-  );
+    console.log(
+        sortArray(
+            ['giraffe', 'orangutan', 'impala', 'elephant', 'rhino'],
+            ['rattlesnake', 'eagle', 'geko', 'iguana', 'octopus'],
+        ),
+    );
 }

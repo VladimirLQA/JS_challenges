@@ -9,14 +9,9 @@
 */
 
 {
-  const hello = (name) =>
-    `Hello, ${
-      name
-        ? name.toLowerCase().replace(/^\w/, (val) => val.toUpperCase())
-        : `World`
-    }!`;
+    const hello = (name) => `Hello, ${name ? name.toLowerCase().replace(/^\w/, (val) => val.toUpperCase()) : `World`}!`;
 
-  console.log(hello('johN'));
-  console.log(hello('alice'));
-  console.log(hello(''));
+    console.log(hello('johN'));
+    console.log(hello('alice'));
+    console.log(hello(''));
 }

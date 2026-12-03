@@ -5,17 +5,17 @@
   Output will be the shortened string, e.g., "Friday May 2".
 */
 {
-  const shortenToDate = (longDate) => longDate.split(',')[0];
+    const shortenToDate = (longDate) => longDate.split(',')[0];
 
-  console.log(shortenToDate('Friday May 2, 7pm'));
+    console.log(shortenToDate('Friday May 2, 7pm'));
 }
 {
-  const shortenToDate = (longDate) => longDate.slice(0, longDate.indexOf(','));
+    const shortenToDate = (longDate) => longDate.slice(0, longDate.indexOf(','));
 
-  console.log(shortenToDate('Friday May 2, 7pm'));
+    console.log(shortenToDate('Friday May 2, 7pm'));
 }
 {
-  const shortenToDate = (longDate) => longDate.replace(/, \d\d?[ap]m$/, '');
+    const shortenToDate = (longDate) => longDate.replace(/, \d\d?[ap]m$/, '');
 
-  console.log(shortenToDate('Friday May 2, 7pm'));
+    console.log(shortenToDate('Friday May 2, 7pm'));
 }

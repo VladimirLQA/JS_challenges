@@ -1,5 +1,5 @@
 {
-  const doubleChar = (str) => str.replace(/./g, (c) => c.repeat(2));
+    const doubleChar = (str) => str.replaceAll(/./g, (c) => c.repeat(2));
 
-  console.log(doubleChar('Name')); // NNaammee
+    console.log(doubleChar('Name')); // NNaammee
 }

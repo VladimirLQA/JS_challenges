@@ -11,27 +11,26 @@
 */
 
 {
-  const quarterOf = (month) => {
-    const quarter = {
-      1: [1, 2, 3],
-      2: [4, 5, 6],
-      3: [7, 8, 9],
-      4: [10, 11, 12],
+    const quarterOf = (month) => {
+        const quarter = {
+            1: [1, 2, 3],
+            2: [4, 5, 6],
+            3: [7, 8, 9],
+            4: [10, 11, 12],
+        };
+
+        return +Object.keys(quarter).reduce((res, k) => res + (quarter[k].includes(month) ? k : ''), '');
     };
 
-    return +Object.keys(quarter)
-      .reduce((res, k) => res + (quarter[k].includes(month) ? k : ''), '');
-  };
-
-  console.log(quarterOf(3)); // 1
-  console.log(quarterOf(8)); // 3
-  console.log(quarterOf(11)); // 4
+    console.log(quarterOf(3)); // 1
+    console.log(quarterOf(8)); // 3
+    console.log(quarterOf(11)); // 4
 }
 
 {
-  const quarterOf = (month) => Math.ceil(month / 3);
+    const quarterOf = (month) => Math.ceil(month / 3);
 
-  console.log(quarterOf(3)); // 1
-  console.log(quarterOf(8)); // 3
-  console.log(quarterOf(11)); // 4
+    console.log(quarterOf(3)); // 1
+    console.log(quarterOf(8)); // 3
+    console.log(quarterOf(11)); // 4
 }

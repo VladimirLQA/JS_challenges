@@ -23,34 +23,35 @@
 */
 
 {
-  const queueTime = (customers, n) => {
-    if (!customers.length) return 0;
-    if (n === 1) return customers.reduce((acc, c) => acc + c, 0);
+    const queueTime = (customers, n) => {
+        if (!customers.length) return 0;
+        if (n === 1) return customers.reduce((acc, c) => acc + c, 0);
 
-    const tills = Array(n).fill(0);
+        const tills = Array(n).fill(0);
 
-    for (const time of customers) {
-      const minTillIndex = tills.indexOf(Math.min(...tills));
-      tills[minTillIndex] += time;
-    }
-    return Math.max(...tills);
-  };
+        for (const time of customers) {
+            const minTillIndex = tills.indexOf(Math.min(...tills));
+            tills[minTillIndex] += time;
+        }
+        return Math.max(...tills);
+    };
 
-  console.log(queueTime([2, 3, 10], 2));
-  console.log(queueTime([10, 2, 3, 3], 2));
-  console.log(queueTime([5, 3, 4], 1));
+    console.log(queueTime([2, 3, 10], 2));
+    console.log(queueTime([10, 2, 3, 3], 2));
+    console.log(queueTime([5, 3, 4], 1));
 }
 
 {
-  const queueTime = (customers, n) =>
-    Math.max(
-      ...customers.reduce((prev, next) => {
-        prev[prev.indexOf(Math.min(...prev))] += next;
-        return prev;
-      }, Array(n).fill(0)),
-    );
+    const queueTime = (customers, n) =>
+        Math.max(
+            ...customers.reduce((prev, next) => {
+                // eslint-disable-next-line oxc/no-accumulating-spread
+                prev[prev.indexOf(Math.min(...prev))] += next;
+                return prev;
+            }, Array(n).fill(0)),
+        );
 
-  console.log(queueTime([2, 3, 10], 2));
-  console.log(queueTime([10, 2, 3, 3], 2));
-  console.log(queueTime([5, 3, 4], 1));
+    console.log(queueTime([2, 3, 10], 2));
+    console.log(queueTime([10, 2, 3, 3], 2));
+    console.log(queueTime([5, 3, 4], 1));
 }

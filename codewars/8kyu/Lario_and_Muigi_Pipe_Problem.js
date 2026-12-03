@@ -10,45 +10,46 @@
  */
 
 {
-  function pipeFix(array) {
-    const result = [];
-    const pipe = Math.max.apply(null, array);
-    for (let i = Math.min.apply(null, array); i <= pipe; i++) {
-      result.push(i);
+    function pipeFix(array) {
+        const result = [];
+        const pipe = Math.max.apply(null, array);
+        for (let i = Math.min.apply(null, array); i <= pipe; i++) {
+            result.push(i);
+        }
+        return console.log(result);
     }
-    return console.log(result);
-  }
 
-  pipeFix([1, 2, 3, 5, 6, 8, 9]);
+    pipeFix([1, 2, 3, 5, 6, 8, 9]);
 }
 
 {
-  function pipeFix(num) {
-    const max = Math.max(...num);
-    const min = Math.min(...num);
-    return new Array(max - min + 1).fill(min).map((a, b) => a + b);
-  }
-
-  console.log(pipeFix([1, 2, 3, 5, 6, 8, 9]));
-}
-
-{
-  function pipeFix(numbers) {
-    const result = [];
-    let current = numbers[0];
-    while (current <= numbers[numbers.length - 1]) {
-      result.push(current);
-      current++;
+    function pipeFix(num) {
+        const max = Math.max(...num);
+        const min = Math.min(...num);
+        // eslint-disable-next-line unicorn/no-new-array
+        return new Array(max - min + 1).fill(min).map((a, b) => a + b);
     }
-    return result;
-  }
-  console.log(pipeFix([1, 2, 3, 5, 6, 8, 9]));
+
+    console.log(pipeFix([1, 2, 3, 5, 6, 8, 9]));
 }
 
 {
-  function pipeFix(numbers) {
-    const [s, e] = [numbers[0], Math.max(...numbers)];
-    return Array.from(Array(e - s + 1), (n, i) => s + i);
-  }
-  console.log(pipeFix([1, 2, 3, 5, 6, 8, 9]));
+    function pipeFix(numbers) {
+        const result = [];
+        let current = numbers[0];
+        while (current <= numbers.at(-1)) {
+            result.push(current);
+            current++;
+        }
+        return result;
+    }
+    console.log(pipeFix([1, 2, 3, 5, 6, 8, 9]));
+}
+
+{
+    function pipeFix(numbers) {
+        const [s, e] = [numbers[0], Math.max(...numbers)];
+        return Array.from(Array(e - s + 1), (n, i) => s + i);
+    }
+    console.log(pipeFix([1, 2, 3, 5, 6, 8, 9]));
 }

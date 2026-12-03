@@ -5,19 +5,19 @@
  */
 
 function some(a, b) {
-  let result;
-  if (b === 'string' || b === 'number' || b === 'boolean') {
-    if (b === 'string') {
-      result = a.toString();
-    } else if (b === 'number') {
-      result = a;
-    } else if (b === 'boolean') {
-      result = Boolean(a);
+    let result;
+    if (b === 'string' || b === 'number' || b === 'boolean') {
+        if (b === 'string') {
+            result = a.toString();
+        } else if (b === 'number') {
+            result = a;
+        } else if (b === 'boolean') {
+            result = Boolean(a);
+        }
+    } else {
+        console.error(`Cannot convert to ${b}`);
     }
-  } else {
-    console.error(`Cannot convert to ${b}`);
-  }
-  return result;
+    return result;
 }
 
 console.log(some(1, 'string'));
@@ -25,9 +25,7 @@ console.log(some('dfd', 'number'));
 console.log(some(1, 'boolean'));
 console.log(some(1, 'dfs'));
 
-console.log(
-  `======================================================================`,
-);
+console.log(`======================================================================`);
 
 /*
  * написать функцию которая принимает на вход строку и заменяет каждую букву на её порядковый номер в алфавите,
@@ -36,25 +34,21 @@ console.log(
  */
 
 function name(string) {
-  if (!string) {
-    return new Error('Empty string');
-  }
-  const alphabet = 'a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z'.split(
-    ',',
-  );
-  const result = string
-    .toLowerCase()
-    .split('')
-    .map((char) => alphabet.indexOf(char) + 1);
+    if (!string) {
+        return new Error('Empty string');
+    }
+    const alphabet = 'a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z'.split(',');
+    const result = string
+        .toLowerCase()
+        .split('')
+        .map((char) => alphabet.indexOf(char) + 1);
 
-  return result.join(',');
+    return result.join(',');
 }
 console.log(name('ababa'));
 console.log(name('jkhuifugy'));
 
-console.log(
-  `======================================================================`,
-);
+console.log(`======================================================================`);
 
 /*
  * написать функцию которая принимает на вход строку где каждое слово содержит цифру от 1 до 9,
@@ -64,17 +58,17 @@ console.log(
  */
 
 function sort(string) {
-  const result = string.split(' ');
-  const newArr = [];
-  result.forEach((word) => {
-    const chars = word.split('');
-    chars.forEach((char) => {
-      if (+char) {
-        newArr[+char - 1] = word;
-      }
+    const result = string.split(' ');
+    const newArr = [];
+    result.forEach((word) => {
+        const chars = word.split('');
+        chars.forEach((char) => {
+            if (+char) {
+                newArr[+char - 1] = word;
+            }
+        });
     });
-  });
-  return console.log(newArr.join(' '));
+    return console.log(newArr.join(' '));
 }
 
 sort('4of Fo1r pe6ople g3ood th5e the2');

@@ -3,27 +3,23 @@
 */
 
 {
-  const isVowel = (char) => /[aeiou]/i.test(char);
+    const isVowel = (char) => /[aeiou]/i.test(char);
 
-  const checkVowel = (string, position) =>
-    position < 0 || position > string.length - 1
-      ? false
-      : !!isVowel([...string][position]);
+    const checkVowel = (string, position) =>
+        position < 0 || position > string.length - 1 ? false : !!isVowel([...string][position]);
 
-  console.log(checkVowel('cat', 1)); // true
-  console.log(checkVowel('cat', 0)); // false
+    console.log(checkVowel('cat', 1)); // true
+    console.log(checkVowel('cat', 0)); // false
 }
 {
-  const checkVowel = (string, position) =>
-    /[aeiou]/i.test(string[position] ?? '');
+    const checkVowel = (string, position) => /[aeiou]/i.test(string[position] ?? '');
 
-  console.log(checkVowel('cat', 1)); // true
-  console.log(checkVowel('cat', 0)); // false
+    console.log(checkVowel('cat', 1)); // true
+    console.log(checkVowel('cat', 0)); // false
 }
 {
-  const checkVowel = (string, position) =>
-    !!string.charAt(position).match(/[aeiou]/i);
+    const checkVowel = (string, position) => !!string.charAt(position).match(/[aeiou]/i);
 
-  console.log(checkVowel('cat', 1)); // true
-  console.log(checkVowel('cat', 0)); // false
+    console.log(checkVowel('cat', 1)); // true
+    console.log(checkVowel('cat', 0)); // false
 }

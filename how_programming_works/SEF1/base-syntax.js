@@ -33,13 +33,13 @@ Implement function rangeOdd(start: number, end: number) returning array with all
 
 console.log('range');
 const range = (start, end) => {
-  const len = Math.ceil(end - start);
-  if (len < 0) return [];
-  const result = [];
-  for (let i = start; i <= end; i++) {
-    result.push(i);
-  }
-  return result;
+    const len = Math.ceil(end - start);
+    if (len < 0) return [];
+    const result = [];
+    for (let i = start; i <= end; i++) {
+        result.push(i);
+    }
+    return result;
 };
 
 console.log(range(0, 1));
@@ -49,15 +49,15 @@ console.log(range(-3, -1));
 
 console.log('rangeOdd');
 const rangeOdd = (start, end) => {
-  const len = Math.ceil(end - start);
-  if (len < 0) return [];
-  const result = [];
-  for (let i = start; i <= end; i++) {
-    if (i % 2 !== 0) {
-      result.push(i);
+    const len = Math.ceil(end - start);
+    if (len < 0) return [];
+    const result = [];
+    for (let i = start; i <= end; i++) {
+        if (i % 2 !== 0) {
+            result.push(i);
+        }
     }
-  }
-  return result;
+    return result;
 };
 
 console.log(rangeOdd(0, 1));

@@ -1,9 +1,10 @@
 import { makeAccountWithSelector } from './method-selector.ts';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function send(obj: any, message: string, ...args: any[]) {
-  const method = obj(message);
+    const method = obj(message);
 
-  return method(...args);
+    return method(...args);
 }
 
 const account = makeAccountWithSelector(100);
