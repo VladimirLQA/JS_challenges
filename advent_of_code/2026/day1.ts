@@ -13,7 +13,7 @@ function findThreeMostCommonIds(): number[] {
     }, {});
 
     return Object.entries(storedCount)
-        .sort((aTuple, bTuple) => {
+        .toSorted((aTuple, bTuple) => {
             if (aTuple[1] > bTuple[1]) return 1; // Depending on sort direction you get different result
             if (aTuple[1] < bTuple[1]) return -1;
             return 0;

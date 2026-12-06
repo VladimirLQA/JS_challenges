@@ -47,7 +47,7 @@
 
     const isAdmin = (user: IUser | IAdmin): user is IAdmin => 'role' in user;
 
-    const getOnlyAdmins = (users: Array<IUser | IAdmin>): IAdmin[] => users.filter(isAdmin);
+    const getOnlyAdmins = (users: (IUser | IAdmin)[]): IAdmin[] => users.filter(isAdmin);
 
     console.log(
         getOnlyAdmins([
